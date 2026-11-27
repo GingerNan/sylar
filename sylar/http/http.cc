@@ -65,6 +65,7 @@ HttpRequest::HttpRequest(uint8_t version, bool close)
     : m_method(HttpMethod::GET)
     , m_version(version)
     , m_close(close)
+    , m_path("/")
 {
 
 }
@@ -181,15 +182,71 @@ std::ostream& HttpRequest::dump(std::ostream& os)
     {
         if (strcasecmp(i.first.c_str(), "connection") == 0)
         {
-            os << i.first << ":" << i.second << "\r\n";
+            continue;
         }
+        os << i.first << ":" << i.second << "\r\n";
     }
-    os << "\r\n" << m_body;
 
     if (!m_body.empty())
     {
         os << "content-length: " << m_body.size() << "\r\n\r\n"
             << m_body;
+    }
+    else
+    {
+        os << "\r\n";
+    }
+    return os;
+}
+
+HttpResponse::HttpResponse(uint8_t version, bool close)
+    : m_status(HttpStatus::OK)
+    , m_version(version)
+    , m_close(close)
+{
+}
+
+std::string HttpResponse::getHeader(const std::string& key, const std::string& def) const
+{
+    auto it = m_headers.find(key);
+    return it == m_headers.end() ? def : it->second;
+}
+    
+void HttpResponse::setHeader(const std::string& key, const std::string& val)
+{
+    m_headers[key] = val;
+}
+    
+void HttpResponse::delHeader(const std::string& key)
+{
+    m_headers.erase(key);
+}
+
+std::ostream& HttpResponse::dump(std::ostream& os)
+{
+    os << "HTTP/"
+        << ((uint32_t)(m_version >> 4))
+        << "."
+        << ((uint32_t)(m_version & 0x0F))
+        << " "
+        << (uint32_t)m_status
+        << " "
+        << (m_reason.empty() ? HttpStatusToString(m_status) : m_reason)
+        << "\r\n";
+    
+    for (auto& i : m_headers)
+    {
+        if (strcasecmp(i.first.c_str(), "connection") == 0)
+        {
+            continue;
+        }
+        os << i.first << ": " << i.second << "\r\n";
+    }
+    os << "connection: " << (m_close ? "close" : "keep-alive") << "\r\n";
+
+    if (!m_body.empty())
+    {
+        os << "content-length: " << m_body.size() << "\r\n\r\n";
     }
     else
     {

@@ -1,12 +1,13 @@
 #ifndef __SYLAR_HTTP_HTTP_H__
 #define __SYLAR_HTTP_HTTP_H__
 
+#include <boost/lexical_cast.hpp>
 #include <memory>
 #include <string>
 #include <map>
 #include <iostream>
 #include <sstream>
-#include <boost/lexical_cast.hpp>
+#include <vector>
 
 namespace sylar
 {
@@ -142,6 +143,48 @@ const char* HttpStatusToString(const HttpStatus& s);
 struct CaseInsensitiveLess {
     bool operator()(const std::string& lhs, const std::string& rhs) const;
 };
+ 
+template <class MapType, class T>
+bool checkGetAs(const MapType& m, const std::string& key, T& val, const T& def = T())
+{
+    std::string str;
+    auto it = m.find(key);
+    if (it == m.end())
+    {
+        val = def;
+        return false;
+    }
+
+    try
+    {
+        val = boost::lexical_cast<T>(it->second);
+        return true;
+    }
+    catch(...)
+    {
+        val = def;
+    }
+    return false;
+}
+
+template <class MapType, class T>
+T getAs(const MapType& m, const std::string& key, const T& def = T())
+{
+    auto it = m.find(key);
+    if (it == m.end())
+    {
+        return def;
+    }
+
+    try
+    {
+        return boost::lexical_cast<T>(it->second);
+    }
+    catch(...)
+    {
+    }
+    return def;
+}
 
 class HttpRequest
 {
@@ -153,7 +196,6 @@ public:
 
     const HttpMethod getMethod() const { return m_method; }
     uint8_t getVersion() const { return m_version; }
-    HttpStatus getStatus() const { return m_status; }
     const std::string& getPath() const { return m_path; }
     const std::string& getQuery() const { return m_query; }
     const std::string& getBody() const { return m_body; }
@@ -163,13 +205,15 @@ public:
     const MapType& getCookies() const { return m_cookie; }
     
     void setMethod(HttpMethod v) { m_method = v; }
-    void setStatus(HttpStatus v) { m_status = v; }
     void setVersion(uint8_t v) { m_version = v; }
 
     void setPath(const std::string& v) { m_path = v ; }
     void setQuery(const std::string& v) { m_query = v; }
     void setFragment(const std::string& v) { m_fragment = v; }
     void setBody(const std::string& v) { m_body = v ; }
+
+    bool isClose() const { return m_close; }
+    void setClose(bool v) { m_close = v;}
 
     void setHeaders(const MapType& v) { m_headers = v; }
     void setParams(const MapType& v) { m_params = v; }
@@ -228,52 +272,9 @@ public:
     }
 
     std::ostream& dump(std::ostream& os);
-private:    
-    template <class T>
-    bool checkGetAs(const MapType& m, const std::string& key, T& val, const T& def = T())
-    {
-        std::string str;
-        auto it = m.find(key);
-        if (it == m.end())
-        {
-            val = def;
-            return false;
-        }
-
-        try
-        {
-            val = boost::lexical_cast<T>(it->second);
-            return true;
-        }
-        catch(...)
-        {
-            val = def;
-        }
-        return false;
-    }
-
-    template <class T>
-    T getAs(const MapType& m, const std::string& key, const T& def = T())
-    {
-        auto it = m.find(key);
-        if (it == m.end())
-        {
-            return def;
-        }
-
-        try
-        {
-            return boost::lexical_cast<T>(it->second);
-        }
-        catch(...)
-        {
-        }
-        return def;
-    }
 
 private:
     HttpMethod m_method;
-    HttpStatus m_status;
     uint8_t m_version;
     bool m_close;
 
@@ -285,6 +286,57 @@ private:
     MapType m_headers;
     MapType m_params;
     MapType m_cookie;
+};
+
+class HttpResponse
+{
+public:
+    using ptr = std::shared_ptr<HttpResponse>;
+    using MapType = std::map<std::string, std::string, CaseInsensitiveLess>;
+
+    HttpResponse(uint8_t version = 0x11, bool close = true);
+
+    HttpStatus getStatus() const { return m_status; }
+    uint8_t getVersion() const { return m_version; }
+    const std::string& getBody() const { return m_body; }
+    const std::string& getReason() const { return m_reason; }
+    const MapType& getHeaders() const { return m_headers; }
+    
+    void setStatus(HttpStatus v) { m_status = v; }
+    void setVersion(uint8_t v) { m_version = v; }
+    void setBody(const std::string& v) { m_body = v; }
+    void setReason(const std::string& v) { m_reason = v; }
+    void setHeaders(const MapType& v) { m_headers = v; }
+
+    bool isClose() const { return m_close; }
+    void setClose(bool v) { m_close = v;}
+
+    std::string getHeader(const std::string& key, const std::string& def = "") const;
+    void setHeader(const std::string& key, const std::string& val);
+    void delHeader(const std::string& key);
+
+    template <class T>
+    bool checkGetHeaderAs(const std::string& key, T& val, const T& def = T())
+    {
+        return checkGetAs(m_headers, key, val, def);
+    }
+
+    template <class T>
+    T getHeaderAs(const std::string& key, const T& def = T())
+    {
+        return getAs(m_headers, key, def);
+    }
+
+    std::ostream& dump(std::ostream& os);
+private:
+    HttpStatus m_status;
+    uint8_t m_version;
+    bool m_close;
+
+    std::string m_body;
+    std::string m_reason;
+
+    MapType m_headers;
 };
 
 } // namespace http

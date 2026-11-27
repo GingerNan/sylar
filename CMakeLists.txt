@@ -105,5 +105,10 @@ add_dependencies(test_bytearray sylar)
 force_redefine_file_macro_for_sources(test_bytearray)  #__FILE__
 target_link_libraries(test_bytearray sylar)
 
+add_executable(test_http tests/test_http.cc)
+add_dependencies(test_http sylar)
+force_redefine_file_macro_for_sources(test_http)  #__FILE__
+target_link_libraries(test_http sylar)
+
 SET(EXECUTABLE_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/bin)
 SET(LIBRARY_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/lib)
