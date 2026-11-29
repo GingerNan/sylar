@@ -16,6 +16,9 @@ set(LIB_SRC
     sylar/fd_manager.cc
     sylar/fiber.cc
     sylar/http/http.cc
+    sylar/http/http_parser.cc
+    sylar/http/http11_parser.rl.cc
+    sylar/http/httpclient_parser.rl.cc
     sylar/iomanager.cc
     sylar/log.cc
     sylar/mutex.cc
@@ -84,6 +87,11 @@ add_executable(test_iomanager tests/test_iomanager.cc)
 add_dependencies(test_iomanager sylar)
 force_redefine_file_macro_for_sources(test_iomanager)  #__FILE__
 target_link_libraries(test_iomanager sylar)
+
+add_executable(test_timer tests/test_timer.cc)
+add_dependencies(test_timer sylar)
+force_redefine_file_macro_for_sources(test_timer)  #__FILE__
+target_link_libraries(test_timer sylar)
 
 add_executable(test_hook tests/test_hook.cc)
 add_dependencies(test_hook sylar)
