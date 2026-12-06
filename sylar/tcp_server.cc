@@ -120,6 +120,7 @@ void TcpServer::startAccept(Socket::ptr sock)
         Socket::ptr client = sock->accept();
         if (client)
         {
+            client->setRecvTimeout(m_recvTimeout);
             m_worker->scheduler(std::bind(&TcpServer::handleClient, shared_from_this(), client));
         }
         else
