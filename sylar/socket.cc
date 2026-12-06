@@ -378,6 +378,7 @@ Address::ptr Socket::getRemoteAddress()
             break;
         case AF_UNIX:
             result.reset(new UnixAddress());
+            break;
         default:
             result.reset(new UnknownAddress(m_family));
             break;
@@ -416,6 +417,7 @@ Address::ptr Socket::getLocalAddress()
             break;
         case AF_UNIX:
             result.reset(new UnixAddress());
+            break;
         default:
             result.reset(new UnknownAddress(m_family));
             break;
