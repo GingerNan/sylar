@@ -242,7 +242,7 @@ int Address::getFamily() const
     return getAddr()->sa_family;
 }
 
-std::string Address::toString()
+std::string Address::toString() const
 {
     std::stringstream ss;
     insert(ss);
@@ -603,7 +603,7 @@ void UnixAddress::setAddrLen(uint32_t v)
 std::ostream& UnixAddress::insert(std::ostream& os) const
 {
     if (m_length > offsetof(sockaddr_un, sun_path)
-        && m_addr.sun_path[0] == '\0');
+        && m_addr.sun_path[0] == '\0')
     {
         return os << "\\0" << std::string(m_addr.sun_path + 1,
                 m_length - offsetof(sockaddr_un, sun_path));
@@ -641,6 +641,11 @@ std::ostream& UnknownAddress::insert(std::ostream& os) const
 {
     os << "[UnknownAddress family=" << m_addr.sa_family << "]";
     return os;
+}
+
+std::ostream& operator<<(std::ostream& os, const Address& addr)
+{
+    return addr.insert(os);
 }
 
 } // namespace sylar
