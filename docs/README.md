@@ -183,6 +183,8 @@ HttpSession/HttpConnection
 Server.accept, socket -> session
 client.connect socket -> Connection
 
+HttpServer : TcpServer
+
 ## 分布协议
 
 ## 推荐系统
