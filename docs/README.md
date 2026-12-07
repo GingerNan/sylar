@@ -173,6 +173,12 @@ uri: http://www.baidu.com/page/xxx?id=10&20#fr
 
 ragel : `https://github.com/mongrel2/mongrel2/tree/master/src/http11`
 
+## TcpServer 封装
+基于TcpServer实现了一个EchoServer
+
+## Stream 针对文件/socket封装
+read/write/readFixSize/writeFixSize
+
 ## 分布协议
 
 ## 推荐系统
