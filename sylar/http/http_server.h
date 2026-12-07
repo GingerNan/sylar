@@ -2,6 +2,7 @@
 #define __SYLAR_HTTP_SERVER_H__
 
 #include "sylar/tcp_server.h"
+#include "http_servlet.h"
 
 namespace sylar
 {
@@ -16,11 +17,15 @@ public:
         , sylar::IOManager* worker = sylar::IOManager::GetThis()
         , sylar::IOManager* accept_worker = sylar::IOManager::GetThis());
 
+    ServletDispatch::ptr getServletDispatch() const { return m_dispatch; }
+    void setServletDispatch(ServletDispatch::ptr v) { m_dispatch = v; }
+
 protected:
     void handleClient(Socket::ptr client) override;
 
 private:
     bool m_isKeepalive;
+    ServletDispatch::ptr m_dispatch;
 };
 
 } // namespace http

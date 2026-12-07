@@ -19,6 +19,7 @@ set(LIB_SRC
     sylar/http/http_parser.cc
     sylar/http/http_session.cc
     sylar/http/http_server.cc
+    sylar/http/http_servlet.cc
     sylar/http/http11_parser.rl.cc
     sylar/http/httpclient_parser.rl.cc
     sylar/iomanager.cc
