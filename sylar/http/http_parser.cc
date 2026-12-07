@@ -70,7 +70,7 @@ void on_request_url(void *data, const char *at, size_t length) {
     
 }
 
-void on_requeset_fragment(void *data, const char *at, size_t length) {
+void on_request_fragment(void *data, const char *at, size_t length) {
     HttpRequestParser* parser = static_cast<HttpRequestParser*>(data);
     parser->getData()->setFragment(std::string(at, length));
 }
@@ -130,7 +130,7 @@ HttpRequestParser::HttpRequestParser()
     http_parser_init(&m_parser);
     m_parser.request_method = on_request_method;
     m_parser.request_uri = on_request_url;
-    m_parser.fragment = on_requeset_fragment;
+    m_parser.fragment = on_request_fragment;
     m_parser.request_path = on_request_path;
     m_parser.query_string = on_request_query;
     m_parser.http_version = on_request_version;
