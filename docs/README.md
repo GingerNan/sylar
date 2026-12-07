@@ -179,6 +179,10 @@ ragel : `https://github.com/mongrel2/mongrel2/tree/master/src/http11`
 ## Stream 针对文件/socket封装
 read/write/readFixSize/writeFixSize
 
+HttpSession/HttpConnection
+Server.accept, socket -> session
+client.connect socket -> Connection
+
 ## 分布协议
 
 ## 推荐系统
