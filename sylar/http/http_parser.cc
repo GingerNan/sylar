@@ -15,8 +15,17 @@ static sylar::ConfigVar<uint64_t>::ptr g_http_request_buffer_size =
 static sylar::ConfigVar<uint64_t>::ptr g_http_requeset_max_body_size = 
     sylar::Config::Lookup("http.request.max_body_size", (uint64_t)(64 * 1024 * 1024ull), "http request max body size");
 
+static sylar::ConfigVar<uint64_t>::ptr g_http_response_buffer_size = 
+    sylar::Config::Lookup("http.response.buffer_size", (uint64_t)(4 * 1024ull), "http response buffer size");
+
+static sylar::ConfigVar<uint64_t>::ptr g_http_response_max_body_size = 
+    sylar::Config::Lookup("http.response.max_body_size", (uint64_t)(64 * 1024 * 1024ull), "http response max body size");
+
 static uint64_t s_http_requeset_buffer_size = 0;
 static uint64_t s_http_requeset_max_body_size = 0;
+
+static uint64_t s_http_response_buffer_size = 0;
+static uint64_t s_http_response_max_body_size = 0;
 
 uint64_t HttpRequestParser::GetHttpRequestBufferSize()
 {
@@ -28,6 +37,16 @@ uint64_t HttpRequestParser::GetHttpRequestMaxBodySize()
     return s_http_requeset_max_body_size;
 }
 
+uint64_t HttpResponseParser::GetHttpResponseBufferSize()
+{
+    return s_http_response_buffer_size;
+}
+
+uint64_t HttpResponseParser::GetHttpResponseMaxBodySize()
+{
+    return s_http_response_max_body_size;
+}
+
 namespace {
 struct _RequestSizeIniter
 {
@@ -35,6 +54,8 @@ struct _RequestSizeIniter
     {
         s_http_requeset_buffer_size = g_http_request_buffer_size->getValue();
         s_http_requeset_max_body_size = g_http_requeset_max_body_size->getValue();
+        s_http_response_buffer_size = g_http_response_buffer_size->getValue();
+        s_http_response_max_body_size = g_http_response_max_body_size->getValue();
 
         g_http_request_buffer_size->addListener(
             [](const uint64_t& old_val, const uint64_t& new_val){
@@ -45,6 +66,18 @@ struct _RequestSizeIniter
         g_http_requeset_max_body_size->addListener(
             [](const uint64_t& old_val, const uint64_t& new_val){
                 s_http_requeset_max_body_size = new_val;
+            }
+        );
+
+        g_http_response_buffer_size->addListener(
+            [](const uint64_t& old_val, const uint64_t& new_val){
+                s_http_response_buffer_size = new_val;
+            }
+        );
+
+        g_http_response_max_body_size->addListener(
+            [](const uint64_t& old_val, const uint64_t& new_val){
+                s_http_response_max_body_size = new_val;
             }
         );
     }
@@ -115,7 +148,7 @@ void on_requeset_http_field(void *data, const char *field, size_t flen, const ch
     if (flen == 0)
     {
         SYLAR_LOG_WARN(g_logger) << "invalid http requeset field length == 0";
-        parser->setError(1002);
+        // parser->setError(1002);
         return;
     }
 
@@ -213,7 +246,7 @@ void on_response_http_field(void *data, const char *field, size_t flen, const ch
     if (flen == 0)
     {
         SYLAR_LOG_WARN(g_logger) << "invalid http response field length == 0";
-        parser->setError(1002);
+        // parser->setError(1002);
         return;
     }
     parser->getData()->setHeader(std::string(field, flen), std::string(value, vlen));
@@ -235,8 +268,12 @@ HttpResponseParser::HttpResponseParser()
     m_parser.data = this;
 }
 
-size_t HttpResponseParser::execute(char* data, size_t len)
+size_t HttpResponseParser::execute(char* data, size_t len, bool chunck)
 {
+    if (chunck)
+    {
+        httpclient_parser_init(&m_parser);
+    }
     size_t offset = httpclient_parser_execute(&m_parser, data, len, 0);
     memmove(data, data + offset, (len - offset));
     return offset;

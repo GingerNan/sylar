@@ -16,6 +16,7 @@ set(LIB_SRC
     sylar/fd_manager.cc
     sylar/fiber.cc
     sylar/http/http.cc
+    sylar/http/http_connection.cc
     sylar/http/http_parser.cc
     sylar/http/http_session.cc
     sylar/http/http_server.cc
@@ -34,6 +35,9 @@ set(LIB_SRC
     sylar/timer.cc
     sylar/util.cc
 )
+
+ragelmaker(sylar/http/http11_parser.rl LIB_SRC ${CMAKE_CURRENT_SOURCE_DIR}/sylar/http)
+ragelmaker(sylar/http/httpclient_parser.rl LIB_SRC ${CMAKE_CURRENT_SOURCE_DIR}/sylar/http)
 
 find_package(yaml-cpp REQUIRED)
 
@@ -143,6 +147,11 @@ add_executable(echo_server examples/echo_server.cc)
 add_dependencies(echo_server sylar)
 force_redefine_file_macro_for_sources(echo_server)  #__FILE__
 target_link_libraries(echo_server sylar)
+
+add_executable(test_http_connection tests/test_http_connection.cc)
+add_dependencies(test_http_connection sylar)
+force_redefine_file_macro_for_sources(test_http_connection)  #__FILE__
+target_link_libraries(test_http_connection sylar)
 
 SET(EXECUTABLE_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/bin)
 SET(LIBRARY_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/lib)

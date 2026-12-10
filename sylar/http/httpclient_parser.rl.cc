@@ -96,6 +96,10 @@ int httpclient_parser_execute(httpclient_parser *parser, const char *buffer, siz
 {
     const char *p, *pe;
     int cs = parser->cs;
+    parser->nread = 0;
+    parser->mark = 0;
+    parser->field_len = len;
+    parser->field_start = 0;
 
     assert(off <= len && "offset past end of buffer");
 
@@ -107,7 +111,7 @@ int httpclient_parser_execute(httpclient_parser *parser, const char *buffer, siz
 
 
     
-#line 98 "httpclient_parser.rl.cc"
+#line 102 "httpclient_parser.rl.cc"
 	{
 	if ( p == pe )
 		goto _test_eof;
@@ -136,7 +140,7 @@ st2:
 	if ( ++p == pe )
 		goto _test_eof2;
 case 2:
-#line 125 "httpclient_parser.rl.cc"
+#line 129 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 10: goto tr3;
 		case 13: goto tr4;
@@ -234,7 +238,7 @@ st120:
 	if ( ++p == pe )
 		goto _test_eof120;
 case 120:
-#line 211 "httpclient_parser.rl.cc"
+#line 215 "httpclient_parser.rl.cc"
 	goto st0;
 tr4:
 #line 94 "httpclient_parser.rl"
@@ -282,7 +286,7 @@ st3:
 	if ( ++p == pe )
 		goto _test_eof3;
 case 3:
-#line 252 "httpclient_parser.rl.cc"
+#line 256 "httpclient_parser.rl.cc"
 	if ( (*p) == 10 )
 		goto tr7;
 	goto st0;
@@ -326,7 +330,7 @@ st4:
 	if ( ++p == pe )
 		goto _test_eof4;
 case 4:
-#line 290 "httpclient_parser.rl.cc"
+#line 294 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 33: goto tr8;
 		case 124: goto tr8;
@@ -358,7 +362,7 @@ st5:
 	if ( ++p == pe )
 		goto _test_eof5;
 case 5:
-#line 320 "httpclient_parser.rl.cc"
+#line 324 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 10: goto tr9;
 		case 13: goto tr10;
@@ -398,7 +402,7 @@ st6:
 	if ( ++p == pe )
 		goto _test_eof6;
 case 6:
-#line 357 "httpclient_parser.rl.cc"
+#line 361 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 33: goto tr14;
 		case 124: goto tr14;
@@ -430,7 +434,7 @@ st7:
 	if ( ++p == pe )
 		goto _test_eof7;
 case 7:
-#line 387 "httpclient_parser.rl.cc"
+#line 391 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 10: goto tr15;
 		case 13: goto tr16;
@@ -465,7 +469,7 @@ st8:
 	if ( ++p == pe )
 		goto _test_eof8;
 case 8:
-#line 420 "httpclient_parser.rl.cc"
+#line 424 "httpclient_parser.rl.cc"
 	if ( (*p) == 84 )
 		goto st9;
 	goto st0;
@@ -533,7 +537,7 @@ st16:
 	if ( ++p == pe )
 		goto _test_eof16;
 case 16:
-#line 486 "httpclient_parser.rl.cc"
+#line 490 "httpclient_parser.rl.cc"
 	if ( 48 <= (*p) && (*p) <= 57 )
 		goto tr27;
 	goto st0;
@@ -545,7 +549,7 @@ st17:
 	if ( ++p == pe )
 		goto _test_eof17;
 case 17:
-#line 496 "httpclient_parser.rl.cc"
+#line 500 "httpclient_parser.rl.cc"
 	if ( (*p) == 32 )
 		goto tr28;
 	if ( 48 <= (*p) && (*p) <= 57 )
@@ -564,7 +568,7 @@ st18:
 	if ( ++p == pe )
 		goto _test_eof18;
 case 18:
-#line 513 "httpclient_parser.rl.cc"
+#line 517 "httpclient_parser.rl.cc"
 	if ( (*p) == 10 )
 		goto st0;
 	goto tr30;
@@ -576,7 +580,7 @@ st19:
 	if ( ++p == pe )
 		goto _test_eof19;
 case 19:
-#line 523 "httpclient_parser.rl.cc"
+#line 527 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 10: goto tr32;
 		case 13: goto tr33;
@@ -641,7 +645,7 @@ st20:
 	if ( ++p == pe )
 		goto _test_eof20;
 case 20:
-#line 578 "httpclient_parser.rl.cc"
+#line 582 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 10: goto tr7;
 		case 13: goto st3;
@@ -687,7 +691,7 @@ st21:
 	if ( ++p == pe )
 		goto _test_eof21;
 case 21:
-#line 620 "httpclient_parser.rl.cc"
+#line 624 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st21;
 		case 58: goto tr39;
@@ -726,7 +730,7 @@ st22:
 	if ( ++p == pe )
 		goto _test_eof22;
 case 22:
-#line 656 "httpclient_parser.rl.cc"
+#line 660 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 10: goto tr42;
 		case 13: goto tr43;
@@ -743,7 +747,7 @@ st23:
 	if ( ++p == pe )
 		goto _test_eof23;
 case 23:
-#line 671 "httpclient_parser.rl.cc"
+#line 675 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 10: goto tr45;
 		case 13: goto tr46;
@@ -790,7 +794,7 @@ st24:
 	if ( ++p == pe )
 		goto _test_eof24;
 case 24:
-#line 711 "httpclient_parser.rl.cc"
+#line 715 "httpclient_parser.rl.cc"
 	if ( (*p) == 10 )
 		goto st20;
 	goto st0;
@@ -810,7 +814,7 @@ st25:
 	if ( ++p == pe )
 		goto _test_eof25;
 case 25:
-#line 727 "httpclient_parser.rl.cc"
+#line 731 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st21;
 		case 58: goto tr39;
@@ -1121,7 +1125,7 @@ st35:
 	if ( ++p == pe )
 		goto _test_eof35;
 case 35:
-#line 1035 "httpclient_parser.rl.cc"
+#line 1039 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 10: goto tr60;
 		case 13: goto tr61;
@@ -1146,7 +1150,7 @@ st36:
 	if ( ++p == pe )
 		goto _test_eof36;
 case 36:
-#line 1057 "httpclient_parser.rl.cc"
+#line 1061 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 10: goto tr64;
 		case 13: goto st89;
@@ -1249,7 +1253,7 @@ st43:
 	if ( ++p == pe )
 		goto _test_eof43;
 case 43:
-#line 1158 "httpclient_parser.rl.cc"
+#line 1162 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 10: goto tr74;
 		case 13: goto tr75;
@@ -1295,7 +1299,7 @@ st44:
 	if ( ++p == pe )
 		goto _test_eof44;
 case 44:
-#line 1200 "httpclient_parser.rl.cc"
+#line 1204 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st21;
 		case 58: goto tr39;
@@ -1811,7 +1815,7 @@ st61:
 	if ( ++p == pe )
 		goto _test_eof61;
 case 61:
-#line 1713 "httpclient_parser.rl.cc"
+#line 1717 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 10: goto tr97;
 		case 13: goto tr98;
@@ -1836,7 +1840,7 @@ st62:
 	if ( ++p == pe )
 		goto _test_eof62;
 case 62:
-#line 1735 "httpclient_parser.rl.cc"
+#line 1739 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 10: goto tr101;
 		case 13: goto st72;
@@ -1890,7 +1894,7 @@ st64:
 	if ( ++p == pe )
 		goto _test_eof64;
 case 64:
-#line 1787 "httpclient_parser.rl.cc"
+#line 1791 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 72: goto st65;
 		case 104: goto st65;
@@ -1962,7 +1966,7 @@ st71:
 	if ( ++p == pe )
 		goto _test_eof71;
 case 71:
-#line 1857 "httpclient_parser.rl.cc"
+#line 1861 "httpclient_parser.rl.cc"
 	if ( (*p) == 10 )
 		goto tr113;
 	goto st0;
@@ -1979,7 +1983,7 @@ st121:
 	if ( ++p == pe )
 		goto _test_eof121;
 case 121:
-#line 1872 "httpclient_parser.rl.cc"
+#line 1876 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 32: goto st63;
 		case 67: goto tr104;
@@ -2011,7 +2015,7 @@ st73:
 	if ( ++p == pe )
 		goto _test_eof73;
 case 73:
-#line 1901 "httpclient_parser.rl.cc"
+#line 1905 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st21;
 		case 58: goto tr39;
@@ -2234,7 +2238,7 @@ st80:
 	if ( ++p == pe )
 		goto _test_eof80;
 case 80:
-#line 2121 "httpclient_parser.rl.cc"
+#line 2125 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 10: goto st62;
 		case 32: goto st63;
@@ -2252,7 +2256,7 @@ st81:
 	if ( ++p == pe )
 		goto _test_eof81;
 case 81:
-#line 2137 "httpclient_parser.rl.cc"
+#line 2141 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 10: goto tr45;
 		case 13: goto tr46;
@@ -2336,7 +2340,7 @@ st88:
 	if ( ++p == pe )
 		goto _test_eof88;
 case 88:
-#line 2219 "httpclient_parser.rl.cc"
+#line 2223 "httpclient_parser.rl.cc"
 	if ( (*p) == 10 )
 		goto st43;
 	goto st0;
@@ -2353,7 +2357,7 @@ st122:
 	if ( ++p == pe )
 		goto _test_eof122;
 case 122:
-#line 2234 "httpclient_parser.rl.cc"
+#line 2238 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 32: goto st37;
 		case 67: goto st38;
@@ -2383,7 +2387,7 @@ st90:
 	if ( ++p == pe )
 		goto _test_eof90;
 case 90:
-#line 2262 "httpclient_parser.rl.cc"
+#line 2266 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st21;
 		case 58: goto tr39;
@@ -2546,7 +2550,7 @@ st95:
 	if ( ++p == pe )
 		goto _test_eof95;
 case 95:
-#line 2422 "httpclient_parser.rl.cc"
+#line 2426 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 10: goto st36;
 		case 32: goto st37;
@@ -2564,7 +2568,7 @@ st96:
 	if ( ++p == pe )
 		goto _test_eof96;
 case 96:
-#line 2438 "httpclient_parser.rl.cc"
+#line 2442 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 10: goto tr45;
 		case 13: goto tr46;
@@ -2953,7 +2957,7 @@ st112:
 	if ( ++p == pe )
 		goto _test_eof112;
 case 112:
-#line 2824 "httpclient_parser.rl.cc"
+#line 2828 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 10: goto tr150;
 		case 13: goto tr151;
@@ -2979,7 +2983,7 @@ st113:
 	if ( ++p == pe )
 		goto _test_eof113;
 case 113:
-#line 2847 "httpclient_parser.rl.cc"
+#line 2851 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 10: goto tr154;
 		case 13: goto st116;
@@ -3033,7 +3037,7 @@ st115:
 	if ( ++p == pe )
 		goto _test_eof115;
 case 115:
-#line 2899 "httpclient_parser.rl.cc"
+#line 2903 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 10: goto tr158;
 		case 13: goto tr159;
@@ -3054,7 +3058,7 @@ st123:
 	if ( ++p == pe )
 		goto _test_eof123;
 case 123:
-#line 2918 "httpclient_parser.rl.cc"
+#line 2922 "httpclient_parser.rl.cc"
 	if ( (*p) == 32 )
 		goto st114;
 	if ( (*p) > 13 ) {
@@ -3087,7 +3091,7 @@ st117:
 	if ( ++p == pe )
 		goto _test_eof117;
 case 117:
-#line 2948 "httpclient_parser.rl.cc"
+#line 2952 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 10: goto tr158;
 		case 13: goto tr159;
@@ -3128,7 +3132,7 @@ st118:
 	if ( ++p == pe )
 		goto _test_eof118;
 case 118:
-#line 2986 "httpclient_parser.rl.cc"
+#line 2990 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 10: goto st113;
 		case 32: goto st114;
@@ -3147,7 +3151,7 @@ st119:
 	if ( ++p == pe )
 		goto _test_eof119;
 case 119:
-#line 3003 "httpclient_parser.rl.cc"
+#line 3007 "httpclient_parser.rl.cc"
 	switch( (*p) ) {
 		case 10: goto tr158;
 		case 13: goto tr159;
@@ -3283,7 +3287,7 @@ case 119:
 	_out: {}
 	}
 
-#line 197 "httpclient_parser.rl"
+#line 201 "httpclient_parser.rl"
 
     parser->cs = cs;
     parser->nread += p - (buffer + off);

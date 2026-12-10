@@ -1,0 +1,45 @@
+#include "sylar/http/http_connection.h"
+#include "sylar/iomanager.h"
+#include "sylar/log.h"
+
+static sylar::Logger::ptr g_logger = SYLAR_LOG_ROOT();
+
+void run()
+{
+    sylar::Address::ptr addr = sylar::Address::LookupAnyIPAddress("cppguide.cn:80");
+    if (!addr)
+    {
+        SYLAR_LOG_INFO(g_logger) << "get addr error";
+        return;
+    }
+
+    sylar::Socket::ptr sock = sylar::Socket::CreateTcp(addr);
+    bool rt = sock->connect(addr);
+    if (!rt)
+    {
+        SYLAR_LOG_INFO(g_logger) << "connect " << *addr << " failed";
+        return;
+    }
+
+    auto conn = std::make_shared<sylar::http::HttpConnection>(sock);
+    auto req = std::make_shared<sylar::http::HttpRequest>();
+    req->setHeader("host", "cppguide.cn");
+    SYLAR_LOG_INFO(g_logger) << "req:" << std::endl << *req;
+
+    conn->sendRequest(req);
+    auto rsp = conn->recvResponse();
+    if (!rsp)
+    {
+        SYLAR_LOG_INFO(g_logger) << "recv response error";
+        return;
+    }
+
+    SYLAR_LOG_INFO(g_logger) << "rsp:" << std::endl << *rsp;
+}
+
+int main(int argc, char** argv)
+{
+    sylar::IOManager iom(2);
+    iom.scheduler(&run);
+    return 0;
+}
