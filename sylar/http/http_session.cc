@@ -27,6 +27,7 @@ HttpRequest::ptr HttpSession::recvRequest()
         int len = read(data + offset, buff_size - offset);
         if (len <= 0)
         {
+            close();
             return nullptr;
         }
 
@@ -34,11 +35,13 @@ HttpRequest::ptr HttpSession::recvRequest()
         size_t nparse = parser->execute(data, len);
         if (parser->hasError())
         {
+            close();
             return nullptr;
         }
         offset = len - nparse;
         if (offset == (int)buff_size)
         {
+            close();
             return nullptr;
         }
 
@@ -71,6 +74,7 @@ HttpRequest::ptr HttpSession::recvRequest()
         {
             if(readFixSize(&body[len], length) <= 0)
             {
+                close();
                 return nullptr;
             }
         }

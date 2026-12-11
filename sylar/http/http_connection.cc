@@ -26,6 +26,7 @@ HttpResponse::ptr HttpConnection::recvResponse()
         int len = read(data + offset, buff_size - offset);
         if (len <= 0)
         {
+            close();
             return nullptr;
         }
 
@@ -34,11 +35,13 @@ HttpResponse::ptr HttpConnection::recvResponse()
         size_t nparse = parser->execute(data, len, true);
         if (parser->hasError())
         {
+            close();
             return nullptr;
         }
         offset = len - nparse;
         if (offset == (int)buff_size)
         {
+            close();
             return nullptr;
         }
 
@@ -59,6 +62,7 @@ HttpResponse::ptr HttpConnection::recvResponse()
                 int rt = read(data + len, buff_size - len);
                 if (rt <= 0)
                 {
+                    close();
                     return nullptr;
                 }
                 len += rt;
@@ -66,11 +70,13 @@ HttpResponse::ptr HttpConnection::recvResponse()
                 size_t nparse = parser->execute(data, len, true);
                 if (parser->hasError())
                 {
+                    close();
                     return nullptr;
                 }
                 len -= nparse;
                 if (len == (int)buff_size)
                 {
+                    close();
                     return nullptr;
                 }
             }
@@ -93,6 +99,7 @@ HttpResponse::ptr HttpConnection::recvResponse()
                     int rt = read(data, left > (int)buff_size ? (int)buff_size : left);
                     if (rt <= 0)
                     {
+                        close();
                         return nullptr;
                     }
                     body.append(data, rt);
@@ -128,6 +135,7 @@ HttpResponse::ptr HttpConnection::recvResponse()
             {
                 if(readFixSize(&body[len], length) <= 0)
                 {
+                    close();
                     return nullptr;
                 }
             }
