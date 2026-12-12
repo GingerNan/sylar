@@ -4,6 +4,17 @@
 
 static sylar::Logger::ptr g_logger = SYLAR_LOG_ROOT();
 
+void test_pool()
+{
+    sylar::http::HttpConnectionPool::ptr pool(new sylar::http::HttpConnectionPool(
+                "www.baidu.com", "", 80, 10, 1000 * 30, 20));
+
+    sylar::IOManager::GetThis()->addTimer(1000, [pool](){
+        auto rt = pool->doGet("/", 300);
+        SYLAR_LOG_INFO(g_logger) << rt->toString();
+    }, true);
+}
+
 void run()
 {
     sylar::Address::ptr addr = sylar::Address::LookupAnyIPAddress("cppguide.cn:80");
@@ -41,11 +52,14 @@ void run()
     SYLAR_LOG_INFO(g_logger) << "result=" << rt1->result
         << " error=" << rt1->error
         << " rsp=" << (rt1->response ? rt1->response->toString() : "");
+
+    test_pool();
 }
 
 int main(int argc, char** argv)
 {
     sylar::IOManager iom(2);
     iom.scheduler(&run);
+    
     return 0;
 }
