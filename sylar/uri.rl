@@ -76,8 +76,10 @@ namespace sylar {
 
     action save_path
     {
+        if (mark != NULL) {
             //std::cout << std::string(mark, fpc - mark) << std::endl;
-        uri->setPath(std::string(mark, fpc - mark));
+            uri->setPath(std::string(mark, fpc - mark));
+        }
         mark = NULL;
     }
 

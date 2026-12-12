@@ -110,7 +110,7 @@ bool Address::Lookup(std::vector<Address::ptr>& result, const std::string& host,
     {
         SYLAR_LOG_INFO(g_logger) << "Address::Lookup getaddrinfo(" << host << ", "
             << family << ", " << type << ") err=" << error << " errstr="
-            << strerror(errno);
+            << gai_strerror(error);
         return false;
     }
 

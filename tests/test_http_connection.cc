@@ -35,6 +35,12 @@ void run()
     }
 
     SYLAR_LOG_INFO(g_logger) << "rsp:" << std::endl << *rsp;
+
+    SYLAR_LOG_INFO(g_logger) << "----------------------------------------";
+    auto rt1 = sylar::http::HttpConnection::DoGet("http://www.baidu.com", 3000);
+    SYLAR_LOG_INFO(g_logger) << "result=" << rt1->result
+        << " error=" << rt1->error
+        << " rsp=" << (rt1->response ? rt1->response->toString() : "");
 }
 
 int main(int argc, char** argv)

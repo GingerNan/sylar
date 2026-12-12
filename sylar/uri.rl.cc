@@ -13,7 +13,7 @@ static const int uri_parser_error = 0;
 static const int uri_parser_en_main = 451;
 
 
-#line 132 "/home/cola/workstation/sylar/sylar/uri.rl"
+#line 134 "/home/cola/workstation/sylar/sylar/uri.rl"
 
 
 Uri::ptr Uri::Create(const std::string& uristr) {
@@ -26,7 +26,7 @@ Uri::ptr Uri::Create(const std::string& uristr) {
 	cs = uri_parser_start;
 	}
 
-#line 139 "/home/cola/workstation/sylar/sylar/uri.rl"
+#line 141 "/home/cola/workstation/sylar/sylar/uri.rl"
     const char *p = uristr.c_str();
     const char *pe = p + uristr.size();
     const char* eof = pe;
@@ -96,7 +96,7 @@ cs = 0;
 tr467:
 #line 16 "/home/cola/workstation/sylar/sylar/uri.rl"
 	{ mark = p; }
-#line 104 "/home/cola/workstation/sylar/sylar/uri.rl"
+#line 106 "/home/cola/workstation/sylar/sylar/uri.rl"
 	{
         //std::cout << std::string(mark, fpc - mark) << std::endl;
         uri->setQuery(std::string(mark, p - mark));
@@ -104,7 +104,7 @@ tr467:
     }
 	goto st453;
 tr469:
-#line 104 "/home/cola/workstation/sylar/sylar/uri.rl"
+#line 106 "/home/cola/workstation/sylar/sylar/uri.rl"
 	{
         //std::cout << std::string(mark, fpc - mark) << std::endl;
         uri->setQuery(std::string(mark, p - mark));
@@ -163,8 +163,10 @@ tr548:
     }
 #line 78 "/home/cola/workstation/sylar/sylar/uri.rl"
 	{
+        if (mark != NULL) {
             //std::cout << std::string(mark, fpc - mark) << std::endl;
-        uri->setPath(std::string(mark, p - mark));
+            uri->setPath(std::string(mark, p - mark));
+        }
         mark = NULL;
     }
 	goto st453;
@@ -180,16 +182,20 @@ tr559:
 	{ mark = p; }
 #line 78 "/home/cola/workstation/sylar/sylar/uri.rl"
 	{
+        if (mark != NULL) {
             //std::cout << std::string(mark, fpc - mark) << std::endl;
-        uri->setPath(std::string(mark, p - mark));
+            uri->setPath(std::string(mark, p - mark));
+        }
         mark = NULL;
     }
 	goto st453;
 tr563:
 #line 78 "/home/cola/workstation/sylar/sylar/uri.rl"
 	{
+        if (mark != NULL) {
             //std::cout << std::string(mark, fpc - mark) << std::endl;
-        uri->setPath(std::string(mark, p - mark));
+            uri->setPath(std::string(mark, p - mark));
+        }
         mark = NULL;
     }
 	goto st453;
@@ -205,8 +211,10 @@ tr566:
     }
 #line 78 "/home/cola/workstation/sylar/sylar/uri.rl"
 	{
+        if (mark != NULL) {
             //std::cout << std::string(mark, fpc - mark) << std::endl;
-        uri->setPath(std::string(mark, p - mark));
+            uri->setPath(std::string(mark, p - mark));
+        }
         mark = NULL;
     }
 	goto st453;
@@ -222,8 +230,10 @@ tr570:
 	{ mark = p; }
 #line 78 "/home/cola/workstation/sylar/sylar/uri.rl"
 	{
+        if (mark != NULL) {
             //std::cout << std::string(mark, fpc - mark) << std::endl;
-        uri->setPath(std::string(mark, p - mark));
+            uri->setPath(std::string(mark, p - mark));
+        }
         mark = NULL;
     }
 	goto st453;
@@ -231,7 +241,7 @@ st453:
 	if ( ++p == pe )
 		goto _test_eof453;
 case 453:
-#line 201 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 211 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 37: goto tr463;
 		case 60: goto st0;
@@ -259,7 +269,7 @@ st454:
 	if ( ++p == pe )
 		goto _test_eof454;
 case 454:
-#line 227 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 237 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 37: goto st1;
 		case 60: goto st0;
@@ -287,7 +297,7 @@ st1:
 	if ( ++p == pe )
 		goto _test_eof1;
 case 1:
-#line 253 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 263 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	if ( (*p) < 65 ) {
 		if ( 48 <= (*p) && (*p) <= 57 )
 			goto st2;
@@ -380,7 +390,7 @@ st455:
 	if ( ++p == pe )
 		goto _test_eof455;
 case 455:
-#line 339 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 349 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 34: goto st0;
 		case 35: goto st453;
@@ -478,8 +488,10 @@ tr556:
     }
 #line 78 "/home/cola/workstation/sylar/sylar/uri.rl"
 	{
+        if (mark != NULL) {
             //std::cout << std::string(mark, fpc - mark) << std::endl;
-        uri->setPath(std::string(mark, p - mark));
+            uri->setPath(std::string(mark, p - mark));
+        }
         mark = NULL;
     }
 	goto st456;
@@ -495,16 +507,20 @@ tr562:
 	{ mark = p; }
 #line 78 "/home/cola/workstation/sylar/sylar/uri.rl"
 	{
+        if (mark != NULL) {
             //std::cout << std::string(mark, fpc - mark) << std::endl;
-        uri->setPath(std::string(mark, p - mark));
+            uri->setPath(std::string(mark, p - mark));
+        }
         mark = NULL;
     }
 	goto st456;
 tr565:
 #line 78 "/home/cola/workstation/sylar/sylar/uri.rl"
 	{
+        if (mark != NULL) {
             //std::cout << std::string(mark, fpc - mark) << std::endl;
-        uri->setPath(std::string(mark, p - mark));
+            uri->setPath(std::string(mark, p - mark));
+        }
         mark = NULL;
     }
 	goto st456;
@@ -520,8 +536,10 @@ tr569:
     }
 #line 78 "/home/cola/workstation/sylar/sylar/uri.rl"
 	{
+        if (mark != NULL) {
             //std::cout << std::string(mark, fpc - mark) << std::endl;
-        uri->setPath(std::string(mark, p - mark));
+            uri->setPath(std::string(mark, p - mark));
+        }
         mark = NULL;
     }
 	goto st456;
@@ -537,8 +555,10 @@ tr573:
 	{ mark = p; }
 #line 78 "/home/cola/workstation/sylar/sylar/uri.rl"
 	{
+        if (mark != NULL) {
             //std::cout << std::string(mark, fpc - mark) << std::endl;
-        uri->setPath(std::string(mark, p - mark));
+            uri->setPath(std::string(mark, p - mark));
+        }
         mark = NULL;
     }
 	goto st456;
@@ -546,7 +566,7 @@ st456:
 	if ( ++p == pe )
 		goto _test_eof456;
 case 456:
-#line 485 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 505 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 34: goto st0;
 		case 35: goto tr467;
@@ -573,7 +593,7 @@ st457:
 	if ( ++p == pe )
 		goto _test_eof457;
 case 457:
-#line 510 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 530 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 34: goto st0;
 		case 35: goto tr469;
@@ -600,7 +620,7 @@ st7:
 	if ( ++p == pe )
 		goto _test_eof7;
 case 7:
-#line 535 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 555 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	if ( (*p) < 65 ) {
 		if ( 48 <= (*p) && (*p) <= 57 )
 			goto st8;
@@ -689,7 +709,7 @@ st9:
 	if ( ++p == pe )
 		goto _test_eof9;
 case 9:
-#line 622 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 642 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	if ( 48 <= (*p) && (*p) <= 52 )
 		goto st10;
 	goto st0;
@@ -837,7 +857,7 @@ st461:
 	if ( ++p == pe )
 		goto _test_eof461;
 case 461:
-#line 766 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 786 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 35: goto tr489;
 		case 47: goto tr490;
@@ -854,7 +874,7 @@ st462:
 	if ( ++p == pe )
 		goto _test_eof462;
 case 462:
-#line 781 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 801 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 35: goto tr493;
 		case 47: goto tr494;
@@ -1000,7 +1020,7 @@ st467:
 	if ( ++p == pe )
 		goto _test_eof467;
 case 467:
-#line 925 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 945 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st467;
 		case 35: goto tr485;
@@ -1030,7 +1050,7 @@ st31:
 	if ( ++p == pe )
 		goto _test_eof31;
 case 31:
-#line 953 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 973 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	if ( (*p) < 65 ) {
 		if ( 48 <= (*p) && (*p) <= 57 )
 			goto st32;
@@ -1077,7 +1097,7 @@ st468:
 	if ( ++p == pe )
 		goto _test_eof468;
 case 468:
-#line 996 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 1016 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st33;
 		case 35: goto tr489;
@@ -1180,7 +1200,7 @@ st469:
 	if ( ++p == pe )
 		goto _test_eof469;
 case 469:
-#line 1095 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 1115 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 2: goto tr472;
 		case 33: goto tr501;
@@ -1218,7 +1238,7 @@ st470:
 	if ( ++p == pe )
 		goto _test_eof470;
 case 470:
-#line 1131 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 1151 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st470;
 		case 35: goto tr485;
@@ -1247,7 +1267,7 @@ st36:
 	if ( ++p == pe )
 		goto _test_eof36;
 case 36:
-#line 1158 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 1178 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	if ( (*p) < 65 ) {
 		if ( 48 <= (*p) && (*p) <= 57 )
 			goto st37;
@@ -1278,7 +1298,7 @@ st471:
 	if ( ++p == pe )
 		goto _test_eof471;
 case 471:
-#line 1187 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 1207 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st470;
 		case 35: goto tr485;
@@ -1685,7 +1705,7 @@ st485:
 	if ( ++p == pe )
 		goto _test_eof485;
 case 485:
-#line 1592 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 1612 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st470;
 		case 35: goto tr485;
@@ -1719,7 +1739,7 @@ st486:
 	if ( ++p == pe )
 		goto _test_eof486;
 case 486:
-#line 1624 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 1644 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st470;
 		case 35: goto tr485;
@@ -1753,7 +1773,7 @@ st487:
 	if ( ++p == pe )
 		goto _test_eof487;
 case 487:
-#line 1656 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 1676 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st470;
 		case 35: goto tr485;
@@ -1819,7 +1839,7 @@ st38:
 	if ( ++p == pe )
 		goto _test_eof38;
 case 38:
-#line 1720 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 1740 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 58: goto st146;
 		case 118: goto st225;
@@ -4666,7 +4686,7 @@ st489:
 	if ( ++p == pe )
 		goto _test_eof489;
 case 489:
-#line 4565 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 4585 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st33;
 		case 35: goto tr493;
@@ -4701,7 +4721,7 @@ st490:
 	if ( ++p == pe )
 		goto _test_eof490;
 case 490:
-#line 4598 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 4618 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st467;
 		case 35: goto tr485;
@@ -5122,7 +5142,7 @@ st504:
 	if ( ++p == pe )
 		goto _test_eof504;
 case 504:
-#line 5017 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 5037 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st467;
 		case 35: goto tr485;
@@ -5157,7 +5177,7 @@ st505:
 	if ( ++p == pe )
 		goto _test_eof505;
 case 505:
-#line 5050 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 5070 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st467;
 		case 35: goto tr485;
@@ -5192,7 +5212,7 @@ st506:
 	if ( ++p == pe )
 		goto _test_eof506;
 case 506:
-#line 5083 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 5103 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st467;
 		case 35: goto tr485;
@@ -5260,7 +5280,7 @@ st508:
 	if ( ++p == pe )
 		goto _test_eof508;
 case 508:
-#line 5149 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 5169 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 34: goto st0;
 		case 35: goto st453;
@@ -5303,7 +5323,7 @@ st509:
 	if ( ++p == pe )
 		goto _test_eof509;
 case 509:
-#line 5190 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 5210 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 34: goto st0;
 		case 35: goto st453;
@@ -5390,7 +5410,7 @@ st229:
 	if ( ++p == pe )
 		goto _test_eof229;
 case 229:
-#line 5275 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 5295 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	if ( 48 <= (*p) && (*p) <= 52 )
 		goto st230;
 	goto st0;
@@ -5562,7 +5582,7 @@ st513:
 	if ( ++p == pe )
 		goto _test_eof513;
 case 513:
-#line 5438 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 5458 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 34: goto st0;
 		case 35: goto tr563;
@@ -5632,7 +5652,7 @@ st514:
 	if ( ++p == pe )
 		goto _test_eof514;
 case 514:
-#line 5504 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 5524 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 35: goto tr566;
 		case 47: goto tr567;
@@ -5649,7 +5669,7 @@ st515:
 	if ( ++p == pe )
 		goto _test_eof515;
 case 515:
-#line 5519 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 5539 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 35: goto tr570;
 		case 47: goto tr571;
@@ -5795,7 +5815,7 @@ st520:
 	if ( ++p == pe )
 		goto _test_eof520;
 case 520:
-#line 5663 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 5683 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st520;
 		case 35: goto tr559;
@@ -5825,7 +5845,7 @@ st253:
 	if ( ++p == pe )
 		goto _test_eof253;
 case 253:
-#line 5691 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 5711 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	if ( (*p) < 65 ) {
 		if ( 48 <= (*p) && (*p) <= 57 )
 			goto st254;
@@ -5872,7 +5892,7 @@ st521:
 	if ( ++p == pe )
 		goto _test_eof521;
 case 521:
-#line 5734 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 5754 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st255;
 		case 35: goto tr566;
@@ -5975,7 +5995,7 @@ st522:
 	if ( ++p == pe )
 		goto _test_eof522;
 case 522:
-#line 5833 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 5853 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 2: goto tr546;
 		case 33: goto tr578;
@@ -6013,7 +6033,7 @@ st523:
 	if ( ++p == pe )
 		goto _test_eof523;
 case 523:
-#line 5869 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 5889 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st523;
 		case 35: goto tr559;
@@ -6042,7 +6062,7 @@ st258:
 	if ( ++p == pe )
 		goto _test_eof258;
 case 258:
-#line 5896 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 5916 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	if ( (*p) < 65 ) {
 		if ( 48 <= (*p) && (*p) <= 57 )
 			goto st259;
@@ -6073,7 +6093,7 @@ st524:
 	if ( ++p == pe )
 		goto _test_eof524;
 case 524:
-#line 5925 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 5945 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st523;
 		case 35: goto tr559;
@@ -6480,7 +6500,7 @@ st538:
 	if ( ++p == pe )
 		goto _test_eof538;
 case 538:
-#line 6330 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 6350 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st523;
 		case 35: goto tr559;
@@ -6514,7 +6534,7 @@ st539:
 	if ( ++p == pe )
 		goto _test_eof539;
 case 539:
-#line 6362 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 6382 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st523;
 		case 35: goto tr559;
@@ -6548,7 +6568,7 @@ st540:
 	if ( ++p == pe )
 		goto _test_eof540;
 case 540:
-#line 6394 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 6414 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st523;
 		case 35: goto tr559;
@@ -6614,7 +6634,7 @@ st260:
 	if ( ++p == pe )
 		goto _test_eof260;
 case 260:
-#line 6458 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 6478 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 58: goto st368;
 		case 118: goto st447;
@@ -9461,7 +9481,7 @@ st542:
 	if ( ++p == pe )
 		goto _test_eof542;
 case 542:
-#line 9303 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 9323 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st255;
 		case 35: goto tr570;
@@ -9496,7 +9516,7 @@ st543:
 	if ( ++p == pe )
 		goto _test_eof543;
 case 543:
-#line 9336 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 9356 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st520;
 		case 35: goto tr559;
@@ -9917,7 +9937,7 @@ st557:
 	if ( ++p == pe )
 		goto _test_eof557;
 case 557:
-#line 9755 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 9775 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st520;
 		case 35: goto tr559;
@@ -9952,7 +9972,7 @@ st558:
 	if ( ++p == pe )
 		goto _test_eof558;
 case 558:
-#line 9788 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 9808 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st520;
 		case 35: goto tr559;
@@ -9987,7 +10007,7 @@ st559:
 	if ( ++p == pe )
 		goto _test_eof559;
 case 559:
-#line 9821 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 9841 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	switch( (*p) ) {
 		case 33: goto st520;
 		case 35: goto tr559;
@@ -10676,13 +10696,15 @@ case 560:
 	case 513: 
 #line 78 "/home/cola/workstation/sylar/sylar/uri.rl"
 	{
+        if (mark != NULL) {
             //std::cout << std::string(mark, fpc - mark) << std::endl;
-        uri->setPath(std::string(mark, p - mark));
+            uri->setPath(std::string(mark, p - mark));
+        }
         mark = NULL;
     }
 	break;
 	case 457: 
-#line 104 "/home/cola/workstation/sylar/sylar/uri.rl"
+#line 106 "/home/cola/workstation/sylar/sylar/uri.rl"
 	{
         //std::cout << std::string(mark, fpc - mark) << std::endl;
         uri->setQuery(std::string(mark, p - mark));
@@ -10690,7 +10712,7 @@ case 560:
     }
 	break;
 	case 454: 
-#line 110 "/home/cola/workstation/sylar/sylar/uri.rl"
+#line 112 "/home/cola/workstation/sylar/sylar/uri.rl"
 	{
         //std::cout << std::string(mark, fpc - mark) << std::endl;
         uri->setFragment(std::string(mark, p - mark));
@@ -10700,7 +10722,7 @@ case 560:
 	case 456: 
 #line 16 "/home/cola/workstation/sylar/sylar/uri.rl"
 	{ mark = p; }
-#line 104 "/home/cola/workstation/sylar/sylar/uri.rl"
+#line 106 "/home/cola/workstation/sylar/sylar/uri.rl"
 	{
         //std::cout << std::string(mark, fpc - mark) << std::endl;
         uri->setQuery(std::string(mark, p - mark));
@@ -10710,7 +10732,7 @@ case 560:
 	case 453: 
 #line 16 "/home/cola/workstation/sylar/sylar/uri.rl"
 	{ mark = p; }
-#line 110 "/home/cola/workstation/sylar/sylar/uri.rl"
+#line 112 "/home/cola/workstation/sylar/sylar/uri.rl"
 	{
         //std::cout << std::string(mark, fpc - mark) << std::endl;
         uri->setFragment(std::string(mark, p - mark));
@@ -10754,8 +10776,10 @@ case 560:
     }
 #line 78 "/home/cola/workstation/sylar/sylar/uri.rl"
 	{
+        if (mark != NULL) {
             //std::cout << std::string(mark, fpc - mark) << std::endl;
-        uri->setPath(std::string(mark, p - mark));
+            uri->setPath(std::string(mark, p - mark));
+        }
         mark = NULL;
     }
 	break;
@@ -10772,8 +10796,10 @@ case 560:
     }
 #line 78 "/home/cola/workstation/sylar/sylar/uri.rl"
 	{
+        if (mark != NULL) {
             //std::cout << std::string(mark, fpc - mark) << std::endl;
-        uri->setPath(std::string(mark, p - mark));
+            uri->setPath(std::string(mark, p - mark));
+        }
         mark = NULL;
     }
 	break;
@@ -10790,8 +10816,10 @@ case 560:
 	{ mark = p; }
 #line 78 "/home/cola/workstation/sylar/sylar/uri.rl"
 	{
+        if (mark != NULL) {
             //std::cout << std::string(mark, fpc - mark) << std::endl;
-        uri->setPath(std::string(mark, p - mark));
+            uri->setPath(std::string(mark, p - mark));
+        }
         mark = NULL;
     }
 	break;
@@ -10849,19 +10877,21 @@ case 560:
 	{ mark = p; }
 #line 78 "/home/cola/workstation/sylar/sylar/uri.rl"
 	{
+        if (mark != NULL) {
             //std::cout << std::string(mark, fpc - mark) << std::endl;
-        uri->setPath(std::string(mark, p - mark));
+            uri->setPath(std::string(mark, p - mark));
+        }
         mark = NULL;
     }
 	break;
-#line 10662 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
+#line 10692 "/home/cola/workstation/sylar/sylar/uri.rl.cc"
 	}
 	}
 
 	_out: {}
 	}
 
-#line 143 "/home/cola/workstation/sylar/sylar/uri.rl"
+#line 145 "/home/cola/workstation/sylar/sylar/uri.rl"
     if(cs == uri_parser_error) {
         return nullptr;
     } else if(cs >= uri_parser_first_final) {
