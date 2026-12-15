@@ -24,6 +24,8 @@ uint64_t GetCurrentMS();
 // 微秒
 uint64_t GetCurrentUS();    
 
+std::string Time2Str(time_t ts, const std::string& format = "%Y-%m-%d %H:%M%S");
+
 } // namespace sylar
 
 

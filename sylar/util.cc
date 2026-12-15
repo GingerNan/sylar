@@ -66,6 +66,15 @@ uint64_t GetCurrentUS()
     struct timeval tv;
     gettimeofday(&tv, nullptr);
     return tv.tv_sec * 1000 * 1000ul + tv.tv_usec;
-}   
+}
+
+std::string Time2Str(time_t ts, const std::string& format)
+{
+    struct tm tm;
+    localtime_r(&ts, &tm);
+    char buf[64];
+    strftime(buf, sizeof(buf), format.c_str(), &tm);
+    return buf;
+}
 
 } // namespace sylar

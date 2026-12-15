@@ -12,6 +12,7 @@ set(LIB_SRC
     sylar/address.cc
     sylar/bytearray.cc
     sylar/config.cc
+    sylar/daemon.cc
     sylar/hook.cc
     sylar/fd_manager.cc
     sylar/fiber.cc
@@ -72,6 +73,7 @@ sylar_add_executable(test_http_server "tests/test_http_server.cc" sylar "${LIBS}
 sylar_add_executable(echo_server "examples/echo_server.cc" sylar "${LIBS}")
 sylar_add_executable(test_http_connection "tests/test_http_connection.cc" sylar "${LIBS}")
 sylar_add_executable(test_uri "tests/test_uri.cc" sylar "${LIBS}")
+sylar_add_executable(test_daemon "tests/test_daemon.cc" sylar "${LIBS}")
 
 sylar_add_executable(test_ranklist "tests/test_ranklist.cc" sylar "${LIBS}")
 
