@@ -27,12 +27,20 @@ public:
     void removeHelp(const std::string& key);
     void printHelp();
 
+    const std::string& getExe() const { return m_exe; }
+    const std::string& getCwd() const { return m_cwd; }
+
+    bool setEnv(const std::string& key, const std::string& val);
+    std::string getEnv(const std::string& key, const std::string& default_value = "");
+
 private:
     RWMutexType m_mutex;
     std::map<std::string, std::string> m_args;
     std::vector<std::pair<std::string, std::string>> m_helps;
 
-    std::string m_program;
+    std::string m_program;          // 程序名称
+    std::string m_exe;              // 程序执行的绝对路径
+    std::string m_cwd;
 };
 using EvnMgr = sylar::Singleton<Env>;
 

@@ -4,6 +4,8 @@
 #include <cstring>
 #include <iostream>
 #include <iomanip>
+#include <unistd.h>
+#include <stdlib.h>
 
 namespace sylar
 {
@@ -12,8 +14,26 @@ static sylar::Logger::ptr g_logger = SYLAR_LOG_NAME("system");
 
 bool Env::init(int argc, char** argv)
 {
+    char link[1024] = {0};
+    char path[1024] = {0};
+    sprintf(link, "/proc/%d/exe", getpid());
+    int rt = readlink(link, path, sizeof(path));
+    if (rt == -1)
+    {
+        SYLAR_LOG_ERROR(g_logger) << "readlink invalid, path=" << link;
+        return false;
+    }
+
+    // /path/xxx/exe
+    m_exe = path;
+
+    auto pos = m_exe.find_last_of("/");
+    m_cwd = m_exe.substr(0, pos) + "/";
+
     m_program = argv[0];
+
     // -config /path/to/config -file xxx -d
+    /* 解析启动变量参数 */
     const char* now_key = nullptr;
     for (int i = 1; i < argc; ++i)
     {
@@ -114,6 +134,21 @@ void Env::printHelp()
     {
         std::cout << std::setw(5) << "-" << i.first << " : " << i.second << std::endl;
     }
+}
+
+bool Env::setEnv(const std::string& key, const std::string& val)
+{
+    return !setenv(key.c_str(), val.c_str(), 1);
+}
+
+std::string Env::getEnv(const std::string& key, const std::string& default_value)
+{
+    const char* v = getenv(key.c_str());
+    if (v == nullptr)
+    {
+        return default_value;
+    }
+    return v;
 }
 
 } // namespace sylar
