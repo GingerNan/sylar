@@ -1,7 +1,14 @@
 #include "config.h"
+#include "sylar/env.h"
+#include "sylar/util.h"
+#include "sylar/log.h"
+
+#include <sys/stat.h>
 
 namespace sylar
 {
+
+static Logger::ptr g_logger = SYLAR_LOG_NAME("system");
 
 ConfigVarBase::ptr Config::LookupBase(const std::string& name)
 {
@@ -41,6 +48,44 @@ void Config::Visit(std::function<void(ConfigVarBase::ptr)> cb)
     for (auto it = m.begin(); it != m.end(); ++it)
     {
         cb(it->second);
+    }
+}
+
+static std::map<std::string, uint64_t> s_file2modifytime;
+static sylar::Mutex s_mutex;
+
+void Config::LoadFromConfDir(const std::string& path)
+{
+    std::string absolute_path = sylar::EvnMgr::GetInstance()->getAbsolutePath(path);
+    std::vector<std::string> files;
+    sylar::FSUtil::ListAllFile(files, absolute_path, ".yml");
+
+    for (auto& i : files)
+    {
+        {
+            struct stat st;
+            lstat(i.c_str(), & st);
+
+            Mutex::Lock lock(s_mutex);
+            if (s_file2modifytime[i] == (uint64_t)st.st_mtime)
+            {
+                continue;
+            }
+            s_file2modifytime[i] = st.st_mtime;
+        }
+
+        try
+        {
+            YAML::Node root = YAML::LoadFile(i);
+            LoadFromYaml(root);
+            SYLAR_LOG_INFO(g_logger) << "LoadConfFile file="
+                << i << " ok";
+        }
+        catch(...)
+        {
+            SYLAR_LOG_ERROR(g_logger) << "LoadConfFile file="
+                << i << " failed";
+        }
     }
 }
 

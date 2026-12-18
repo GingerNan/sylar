@@ -1,7 +1,8 @@
-#include "../sylar/config.h"
-#include "../sylar/log.h"
-#include <yaml-cpp/yaml.h>
+#include "sylar/config.h"
+#include "sylar/log.h"
+#include "sylar/env.h"
 
+#include <yaml-cpp/yaml.h>
 #include <iostream>
 
 sylar::ConfigVar<int>::ptr g_int_value_config =
@@ -239,12 +240,29 @@ void test_log()
     SYLAR_LOG_INFO(system_log) << "hello system" << std::endl;
 }
 
+void test_loadconf()
+{
+    sylar::Config::LoadFromConfDir("config");
+}
+
 int main(int argc, char** argv)
 {
+    if (!sylar::EvnMgr::GetInstance()->init(argc, argv))
+    {
+        sylar::EvnMgr::GetInstance()->printHelp();
+        return 0;
+    }
+
     // test_yaml();
     // test_config();
     // test_class();
-    test_log();
+    // test_log();
+    test_loadconf();
+    sleep(10);
+    std::cout << " ==== " << std::endl;
+    test_loadconf();
+
+    return 0;
 
     sylar::Config::Visit([](sylar::ConfigVarBase::ptr var){
         SYLAR_LOG_INFO(SYLAR_LOG_ROOT()) << "name=" << var->getName()
