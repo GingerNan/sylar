@@ -56,7 +56,7 @@ static sylar::Mutex s_mutex;
 
 void Config::LoadFromConfDir(const std::string& path)
 {
-    std::string absolute_path = sylar::EvnMgr::GetInstance()->getAbsolutePath(path);
+    std::string absolute_path = sylar::EnvMgr::GetInstance()->getAbsolutePath(path);
     std::vector<std::string> files;
     sylar::FSUtil::ListAllFile(files, absolute_path, ".yml");
 

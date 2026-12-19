@@ -247,9 +247,9 @@ void test_loadconf()
 
 int main(int argc, char** argv)
 {
-    if (!sylar::EvnMgr::GetInstance()->init(argc, argv))
+    if (!sylar::EnvMgr::GetInstance()->init(argc, argv))
     {
-        sylar::EvnMgr::GetInstance()->printHelp();
+        sylar::EnvMgr::GetInstance()->printHelp();
         return 0;
     }
 

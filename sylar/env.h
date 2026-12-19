@@ -45,7 +45,7 @@ private:
     std::string m_exe;              // 程序执行的绝对路径
     std::string m_cwd;
 };
-using EvnMgr = sylar::Singleton<Env>;
+using EnvMgr = sylar::Singleton<Env>;
 
 } // namespace sylar
 

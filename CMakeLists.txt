@@ -10,6 +10,7 @@ include_directories(.)
 
 set(LIB_SRC
     sylar/address.cc
+    sylar/application.cc
     sylar/bytearray.cc
     sylar/config.cc
     sylar/daemon.cc
@@ -77,6 +78,7 @@ sylar_add_executable(test_http_connection "tests/test_http_connection.cc" sylar 
 sylar_add_executable(test_uri "tests/test_uri.cc" sylar "${LIBS}")
 sylar_add_executable(test_daemon "tests/test_daemon.cc" sylar "${LIBS}")
 sylar_add_executable(test_env "tests/test_env.cc" sylar "${LIBS}")
+sylar_add_executable(test_application "tests/test_application.cc" sylar "${LIBS}")
 
 sylar_add_executable(test_ranklist "tests/test_ranklist.cc" sylar "${LIBS}")
 
