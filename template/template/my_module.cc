@@ -37,4 +37,20 @@ bool MyModule::onServerUp()
     return true;
 }
 
+extern "C" {
+sylar::Module* CreateModule()
+{
+    sylar::Module* module = new name_space::MyModule;
+    SYLAR_LOG_INFO(name_space::g_logger) << "CreateModule " << module;
+    return module;
+}
+
+void DestoryModule(sylar::Module* module)
+{
+    SYLAR_LOG_INFO(name_space::g_logger) << "DestoryModule " << module;
+    delete module;
+}
+
+}
+
 }
