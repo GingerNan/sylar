@@ -2,3 +2,4 @@ bin
 build
 lib
 !/bin/config
+!/template/bin
