@@ -82,6 +82,8 @@ sylar_add_executable(test_application "tests/test_application.cc" sylar "${LIBS}
 
 sylar_add_executable(test_ranklist "tests/test_ranklist.cc" sylar "${LIBS}")
 
+sylar_add_executable(bin_sylar "sylar/main.cc" sylar "${LIBS}")
+set_target_properties(bin_sylar PROPERTIES OUTPUT_NAME "sylar")
 
 SET(EXECUTABLE_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/bin)
 SET(LIBRARY_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/lib)
