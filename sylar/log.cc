@@ -443,7 +443,7 @@ void FileLogAppender::log(Logger::ptr logger, LogLevel::Level level , LogEvent::
         MutexType::Lock lock(m_mutex);
         if (!(m_filestream << m_formatter->format(logger, level, event)))
         {
-            std::cout << "FileLogAppender::log() error. path=" << std::endl;
+            std::cout << "FileLogAppender::log() error. path=" << m_filename << std::endl;
         }
     }
 }
