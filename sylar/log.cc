@@ -439,10 +439,11 @@ void FileLogAppender::log(Logger::ptr logger, LogLevel::Level level , LogEvent::
             reopen();
             m_lastTime = now;
         }
+
         MutexType::Lock lock(m_mutex);
         if (!(m_filestream << m_formatter->format(logger, level, event)))
         {
-            std::cout << "error " << std::endl;
+            std::cout << "FileLogAppender::log() error. path=" << std::endl;
         }
     }
 }
