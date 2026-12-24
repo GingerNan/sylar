@@ -307,7 +307,7 @@ public:
         }
         catch(const std::exception& e)
         {
-            SYLAR_LOG_ERROR(SYLAR_LOG_ROOT()) << "ConfigVar::toString exception"
+            SYLAR_LOG_ERROR(SYLAR_LOG_ROOT()) << "ConfigVar::toString exception "
                 << e.what() << " convert: " << typeid(m_val).name()<< " to string";
         }
         return "";
@@ -322,7 +322,7 @@ public:
         }
         catch(const std::exception& e)
         {
-            SYLAR_LOG_ERROR(SYLAR_LOG_ROOT()) << "ConfigVar::fromString exception"
+            SYLAR_LOG_ERROR(SYLAR_LOG_ROOT()) << "ConfigVar::fromString exception "
                 << e.what() << " convert: string to" << typeid(m_val).name()
                 << " - " << val;
         }
