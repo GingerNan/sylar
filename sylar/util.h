@@ -38,6 +38,25 @@ public:
     static bool Mkdir(const std::string& dirname);
 };
 
+template <class V, class Map, class K>
+V GetParamValue(const Map& m, const K& k, const V& def = V())
+{
+    auto it = m.find(k);
+    if (it == m.end())
+    {
+        return def;
+    }
+
+    try
+    {
+        return boost::lexical_cast<V>(it->second);
+    }
+    catch(...)
+    {
+    }
+    return def;
+}
+
 } // namespace sylar
 
 

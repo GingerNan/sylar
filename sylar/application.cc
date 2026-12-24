@@ -5,9 +5,11 @@
 #include "sylar/daemon.h"
 #include "sylar/http/http_server.h"
 #include "sylar/module.h"
+#include "sylar/worker.h"
 
 #include <functional>
 #include <unistd.h>
+#include <signal.h>
 
 namespace sylar
 {
@@ -19,6 +21,9 @@ static sylar::ConfigVar<std::string>::ptr g_server_work_path =
 
 static sylar::ConfigVar<std::string>::ptr g_server_pid_file =
     sylar::Config::Lookup("server.pid_file", std::string("sylar.pid"), "server pid file");
+
+static sylar::ConfigVar<std::vector<TcpServerConf>>::ptr g_servers_conf
+    = sylar::Config::Lookup("servers", std::vector<TcpServerConf>(), "server config");
 
 struct HttpServerConf
 {
@@ -81,9 +86,6 @@ public:
     }
 };
 
-static sylar::ConfigVar<std::vector<HttpServerConf>>::ptr g_http_servers_conf
-    = sylar::Config::Lookup("http_servers", std::vector<HttpServerConf>(), "http server config");
-
 Application* Application::s_instance = nullptr;
 
 Application::Application()
@@ -135,6 +137,7 @@ bool Application::init(int argc, char** argv)
     {
         i->onAfterArgsParse(argc, argv);
     }
+    modules.clear();
 
     int run_type = 0;
     if (sylar::EnvMgr::GetInstance()->has("s"))
@@ -179,27 +182,49 @@ bool Application::run()
         , is_daemon);
 }
 
-int Application::main(int argc, char** argv)
+bool Application::getServer(const std::string& type, std::vector<TcpServer::ptr>& svrs)
 {
-    std::string pidfile = g_server_work_path->getValue()
-                    + "/" + g_server_pid_file->getValue();
-    std::ofstream ofs(pidfile);
-    if (!ofs)
+    auto it = m_servers.find(type);
+    if (it == m_servers.end())
     {
-        SYLAR_LOG_ERROR(g_logger) << "open pidfile path:" << pidfile << " failed";
         return false;
     }
-    ofs << getpid();
+
+    svrs = it->second;
+    return true;
+}
+
+void Application::listAllServer(std::map<std::string, std::vector<TcpServer::ptr>> &servers)
+{
+    servers = m_servers;
+}
+
+int Application::main(int argc, char** argv)
+{
+    signal(SIGPIPE, SIG_IGN);
+    SYLAR_LOG_INFO(g_logger) << "main";
+
+    std::string conf_path = sylar::EnvMgr::GetInstance()->getConfigPath();
+    sylar::Config::LoadFromConfDir(conf_path, true);
     
-    // auto http_confs = g_http_servers_conf->getValue();
-    // for (auto& i : http_confs)
-    // {
-    //     SYLAR_LOG_INFO(g_logger) << LexicalCast<HttpServerConf, std::string>()(i);
-    // }
+    {
+        std::string pidfile = g_server_work_path->getValue()
+                        + "/" + g_server_pid_file->getValue();
+        std::ofstream ofs(pidfile);
+        if (!ofs)
+        {
+            SYLAR_LOG_ERROR(g_logger) << "open pidfile path:" << pidfile << " failed";
+            return false;
+        }
+        ofs << getpid();
+    }
     
-    sylar::IOManager iom(1);
-    iom.scheduler(std::bind(&Application::run_fiber, this));
-    iom.stop();
+    m_mainIOManager.reset(new sylar::IOManager(1, true, "main"));
+    m_mainIOManager->scheduler(std::bind(&Application::run_fiber, this));
+    // m_mainIOManager->addTimer(2000, [](){
+    //     SYLAR_LOG_INFO(g_logger) << "hello";
+    // }, true);
+    m_mainIOManager->stop();
     return 0;
 }
 
@@ -224,10 +249,13 @@ int Application::run_fiber()
         _exit(0);
     }
 
-    auto http_confs = g_http_servers_conf->getValue();
-    for (auto& i : http_confs)
+    sylar::WorkerMgr::GetInstance()->init();
+
+    std::vector<TcpServer::ptr> svrs;
+    auto tcp_confs = g_servers_conf->getValue();
+    for (auto& i : tcp_confs)
     {
-        SYLAR_LOG_INFO(g_logger) << LexicalCast<HttpServerConf, std::string>()(i);
+        SYLAR_LOG_INFO(g_logger) << LexicalCast<TcpServerConf, std::string>()(i);
 
         std::vector<Address::ptr> address;
         for (auto& a : i.address)
@@ -235,36 +263,110 @@ int Application::run_fiber()
             size_t pos = a.find(":");
             if (pos == std::string::npos)
             {
-                SYLAR_LOG_ERROR(g_logger) << "invalid address: " << a;
+                // SYLAR_LOG_ERROR(g_logger) << "invalid address: " << a;
+                address.push_back(UnixAddress::ptr(new UnixAddress(a)));
                 continue;
             }
 
-            auto addr = sylar::Address::LookupAny(a);
+            int32_t port = atoi(a.substr(pos + 1).c_str());
+            // 127.0.0.1
+            auto addr = sylar::IPAddress::Create(a.substr(0, pos).c_str(), port);
             if (addr)
             {
                 address.push_back(addr);
                 continue;
             }
             std::vector<std::pair<Address::ptr, uint32_t>> result;
-            if (!sylar::Address::GetInterfaceAddresses(result, a.substr(0, pos)))
+            if (sylar::Address::GetInterfaceAddresses(result, a.substr(0, pos)))
             {
-                SYLAR_LOG_ERROR(g_logger) << "invalid address:" << a;
+                for (auto& x : result)
+                {
+                    auto ipaddr = std::dynamic_pointer_cast<IPAddress>(x.first);
+                    if (ipaddr)
+                    {
+                        ipaddr->setPort(atoi(a.substr(pos + 1).c_str()));
+                    }
+                    address.push_back(ipaddr);
+                }
                 continue;
             }
 
-            for (auto& x : result)
+            auto aaddr = sylar::Address::LookupAny(a);
+            if (aaddr)
             {
-                auto ipaddr = std::dynamic_pointer_cast<IPAddress>(x.first);
-                if (ipaddr)
-                {
-                    ipaddr->setPort(atoi(a.substr(pos + 1).c_str()));
-                }
-                address.push_back(ipaddr);
+                address.push_back(aaddr);
+                continue;
             }
-            
+            SYLAR_LOG_ERROR(g_logger) << "invalid address: " << a;
+            _exit(0);
         }
 
-        sylar::http::HttpServer::ptr server(new sylar::http::HttpServer(i.keepalive));
+        IOManager* accept_worker = sylar::IOManager::GetThis();
+        IOManager* io_worker = sylar::IOManager::GetThis();
+        IOManager* process_worker = sylar::IOManager::GetThis();
+        if (!i.accept_worker.empty())
+        {
+            accept_worker = sylar::WorkerMgr::GetInstance()->getAsIOManager(i.accept_worker).get();
+            if (!accept_worker)
+            {
+                SYLAR_LOG_ERROR(g_logger) << "accept_worker:" << i.accept_worker
+                    << " not exists";
+                _exit(0);
+            }
+        }
+
+        if (!i.io_worker.empty())
+        {
+            io_worker = sylar::WorkerMgr::GetInstance()->getAsIOManager(i.io_worker).get();
+            if (!io_worker)
+            {
+                SYLAR_LOG_ERROR(g_logger) << "io_worker:" << i.io_worker
+                    << " not exists";
+                _exit(0);
+            }
+        }
+
+        if (!i.process_worker.empty())
+        {
+            process_worker = sylar::WorkerMgr::GetInstance()->getAsIOManager(i.process_worker).get();
+            if (!process_worker)
+            {
+                SYLAR_LOG_ERROR(g_logger) << "process_worker:" << i.process_worker
+                    << " not exists";
+                _exit(0);
+            }
+        }
+
+        TcpServer::ptr server;
+        if (i.type == "http")
+        {
+            server.reset(new sylar::http::HttpServer(i.keepalive
+                , process_worker, io_worker, accept_worker));
+        }
+        // else if (i.type == "ws")
+        // {
+
+        // }
+        // else if (i.type == "rock")
+        // {
+
+        // }
+        // else if (i.type == "nameserver")
+        // {
+
+        // }
+        else
+        {
+            SYLAR_LOG_ERROR(g_logger) << "invalid server type=" << i.type
+                << LexicalCast<TcpServerConf, std::string>()(i);
+            _exit(0);
+        }
+
+        if (!i.name.empty())
+        {
+            server->setName(i.name);
+        }
+
         std::vector<Address::ptr> fails;
         if (!server->bind(address, fails))
         {
@@ -272,12 +374,16 @@ int Application::run_fiber()
             {
                 SYLAR_LOG_ERROR(g_logger) << "bind address fail:" << *x;
             }
-
             _exit(0);
         }
-        server->setName(i.name);
-        server->start();
-        m_httpservers.push_back(server);
+
+        if (i.ssl)
+        {
+
+        }
+
+        m_servers[i.type].push_back(server);
+        svrs.push_back(server);
     }
 
     for (auto& i : modules)
@@ -285,7 +391,11 @@ int Application::run_fiber()
         i->onServerReady();
     }
 
-    // TODO
+    for (auto& i : svrs)
+    {
+        i->start();
+    }
+
 
     for (auto& i : modules)
     {

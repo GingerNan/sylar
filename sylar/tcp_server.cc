@@ -10,8 +10,9 @@ static sylar::ConfigVar<uint64_t>::ptr g_tcp_server_read_timeout =
 
 static sylar::Logger::ptr g_logger = SYLAR_LOG_NAME("system");
 
-TcpServer::TcpServer(IOManager* woker, IOManager* accept_worker)
+TcpServer::TcpServer(IOManager* woker, IOManager* io_worker, IOManager* accept_worker)
     : m_worker(woker)
+    , m_ioWorker(io_worker)
     , m_acceptWorker(accept_worker)
     , m_recvTimeout(g_tcp_server_read_timeout->getValue())
     , m_name("sylar/1.0.0")
@@ -108,6 +109,23 @@ void TcpServer::stop()
     });
 }
 
+std::string TcpServer::toString(const std::string& prefix)
+{
+    std::stringstream ss;
+    ss << prefix << "[type=" << m_type
+        << " name=" << m_name << " ssl=" << m_ssl
+        << " worker=" << (m_worker ? m_worker->getName() : "")
+        << " accept=" << (m_acceptWorker ? m_acceptWorker->getName() : "")
+        << " recv_timeout" << m_recvTimeout << "]" << std::endl;
+
+    std::string pfx = prefix.empty() ? "    " : prefix;
+    for (auto& i : m_socks)
+    {
+        ss << pfx << pfx << *i << std::endl;
+    }
+    return ss.str();
+}
+
 void TcpServer::handleClient(Socket::ptr client)
 {
     SYLAR_LOG_INFO(g_logger) << "handleClient: " << *client;
@@ -121,7 +139,7 @@ void TcpServer::startAccept(Socket::ptr sock)
         if (client)
         {
             client->setRecvTimeout(m_recvTimeout);
-            m_worker->scheduler(std::bind(&TcpServer::handleClient, shared_from_this(), client));
+            m_ioWorker->scheduler(std::bind(&TcpServer::handleClient, shared_from_this(), client));
         }
         else
         {

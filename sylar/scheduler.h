@@ -64,6 +64,7 @@ public:
         }
     }
 
+    std::ostream& dump(std::ostream& os);
 protected:
     virtual void tickle();
     void run();

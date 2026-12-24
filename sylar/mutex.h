@@ -4,8 +4,10 @@
 #include <atomic>
 #include <semaphore.h>
 #include <pthread.h>
+#include <list>
 
 #include "noncopyable.h"
+#include "fiber.h"
 
 namespace sylar
 {
@@ -227,6 +229,27 @@ public:
 
 private:
     volatile std::atomic_flag m_mutex;
+};
+
+class Scheduler;
+class FiberSemaphore : Noncopyable
+{
+public:
+    using MutexType = Spinlock;
+
+    FiberSemaphore(size_t inital_concurrency = 0);
+    ~FiberSemaphore();
+
+    bool tryWait();
+    void wait();
+    void notify();
+
+    size_t getConcurreny() const { return m_concurrency; }
+    void reset() { m_concurrency = 0; }
+private:
+    MutexType m_mutex;
+    std::list<std::pair<Scheduler*, Fiber::ptr>> m_waiters;
+    size_t m_concurrency;
 };
 
 } // namespace sylar
