@@ -1,7 +1,7 @@
 #ifndef __SYLAR_WORKER_H__
 #define __SYLAR_WORKER_H__
 
-#include "mutex"
+#include "mutex.h"
 #include "singleton.h"
 #include "log.h"
 #include "iomanager.h"

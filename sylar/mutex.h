@@ -5,9 +5,9 @@
 #include <semaphore.h>
 #include <pthread.h>
 #include <list>
+#include <memory>
 
 #include "noncopyable.h"
-#include "fiber.h"
 
 namespace sylar
 {
@@ -232,6 +232,7 @@ private:
 };
 
 class Scheduler;
+class Fiber;
 class FiberSemaphore : Noncopyable
 {
 public:
@@ -248,7 +249,7 @@ public:
     void reset() { m_concurrency = 0; }
 private:
     MutexType m_mutex;
-    std::list<std::pair<Scheduler*, Fiber::ptr>> m_waiters;
+    std::list<std::pair<Scheduler*, std::shared_ptr<Fiber>>> m_waiters;
     size_t m_concurrency;
 };
 

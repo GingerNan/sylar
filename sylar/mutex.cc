@@ -1,4 +1,5 @@
 #include "mutex.h"
+#include "log.h"
 #include "macro.h"
 #include "scheduler.h"
 #include <stdexcept>

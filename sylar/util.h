@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <vector>
 #include <string>
+#include <boost/lexical_cast.hpp>
 
 namespace sylar
 {
