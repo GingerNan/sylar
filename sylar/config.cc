@@ -54,7 +54,7 @@ void Config::Visit(std::function<void(ConfigVarBase::ptr)> cb)
 static std::map<std::string, uint64_t> s_file2modifytime;
 static sylar::Mutex s_mutex;
 
-void Config::LoadFromConfDir(const std::string& path)
+void Config::LoadFromConfDir(const std::string& path, bool force)
 {
     std::string absolute_path = sylar::EnvMgr::GetInstance()->getAbsolutePath(path);
     std::vector<std::string> files;
@@ -67,7 +67,7 @@ void Config::LoadFromConfDir(const std::string& path)
             lstat(i.c_str(), & st);
 
             Mutex::Lock lock(s_mutex);
-            if (s_file2modifytime[i] == (uint64_t)st.st_mtime)
+            if (!force && s_file2modifytime[i] == (uint64_t)st.st_mtime)
             {
                 continue;
             }

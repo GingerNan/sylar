@@ -27,6 +27,7 @@ set(LIB_SRC
     sylar/http/http11_parser.rl.cc
     sylar/http/httpclient_parser.rl.cc
     sylar/iomanager.cc
+    sylar/library.cc
     sylar/log.cc
     sylar/mutex.cc
     sylar/scheduler.cc

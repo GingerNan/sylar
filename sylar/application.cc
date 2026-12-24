@@ -4,6 +4,7 @@
 #include "sylar/log.h"
 #include "sylar/daemon.h"
 #include "sylar/http/http_server.h"
+#include "sylar/module.h"
 
 #include <functional>
 #include <unistd.h>
@@ -100,16 +101,39 @@ bool Application::init(int argc, char** argv)
     sylar::EnvMgr::GetInstance()->addHelp("c", "conf path default: ./conf");
     sylar::EnvMgr::GetInstance()->addHelp("p", "print help");
 
+    bool is_print_help = false;
     if (!sylar::EnvMgr::GetInstance()->init(argc, argv))
+    {
+        is_print_help = true;
+    }
+
+    if (sylar::EnvMgr::GetInstance()->has("p"))
+    {
+        is_print_help = true;
+    }
+
+    std::string conf_path = sylar::EnvMgr::GetInstance()->getConfigPath();
+    SYLAR_LOG_INFO(g_logger) << "load conf path:" << conf_path;
+    sylar::Config::LoadFromConfDir(conf_path);
+
+    ModuleMgr::GetInstance()->init();
+    std::vector<Module::ptr> modules;
+    ModuleMgr::GetInstance()->listAll(modules);
+
+    for (auto i : modules)
+    {
+        i->onBeforeArgsParse(argc, argv);
+    }
+
+    if (is_print_help)
     {
         sylar::EnvMgr::GetInstance()->printHelp();
         return false;
     }
 
-    if (sylar::EnvMgr::GetInstance()->has("p"))
+    for (auto i : modules)
     {
-        sylar::EnvMgr::GetInstance()->printHelp();
-        return false;
+        i->onAfterArgsParse(argc, argv);
     }
 
     int run_type = 0;
@@ -136,11 +160,6 @@ bool Application::init(int argc, char** argv)
         SYLAR_LOG_ERROR(g_logger) << "server is running:" << pidfile;
         return false;
     }
-
-    std::string conf_path = sylar::EnvMgr::GetInstance()->getAbsolutePath(
-        sylar::EnvMgr::GetInstance()->get("c", "conf"));
-    SYLAR_LOG_INFO(g_logger) << "load conf path:" << conf_path;
-    sylar::Config::LoadFromConfDir(conf_path);
 
     if (!sylar::FSUtil::Mkdir(g_server_work_path->getValue()))
     {
@@ -186,6 +205,25 @@ int Application::main(int argc, char** argv)
 
 int Application::run_fiber()
 {
+    bool has_error = false;
+    std::vector<Module::ptr> modules;
+    ModuleMgr::GetInstance()->listAll(modules);
+    for (auto& i : modules)
+    {
+        if (!i->onLoad())
+        {
+            SYLAR_LOG_ERROR(g_logger) << "module name=" << i->getName()
+                << " version=" << i->getVersion()
+                << " filename=" << i->getFilename();
+            has_error = true;
+        }
+    }
+
+    if (has_error)
+    {
+        _exit(0);
+    }
+
     auto http_confs = g_http_servers_conf->getValue();
     for (auto& i : http_confs)
     {
@@ -240,6 +278,18 @@ int Application::run_fiber()
         server->setName(i.name);
         server->start();
         m_httpservers.push_back(server);
+    }
+
+    for (auto& i : modules)
+    {
+        i->onServerReady();
+    }
+
+    // TODO
+
+    for (auto& i : modules)
+    {
+        i->onServerUp();
     }
 
     return 0;

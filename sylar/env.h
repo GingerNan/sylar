@@ -35,6 +35,7 @@ public:
 
     // 获取绝对路径
     std::string getAbsolutePath(const std::string& path) const;
+    std::string getConfigPath();
 
 private:
     RWMutexType m_mutex;

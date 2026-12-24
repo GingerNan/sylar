@@ -2,6 +2,7 @@
 #include "config.h"
 #include "env.h"
 #include "util.h"
+#include "library.h"
 
 namespace sylar
 {
@@ -63,6 +64,111 @@ bool Module::onServerUp()
 std::string Module::statusString()
 {
     return "";
+}
+
+ModuleManager::ModuleManager()
+{
+    
+}   
+
+void ModuleManager::init()
+{
+    auto path = EnvMgr::GetInstance()->getAbsolutePath(g_module_path->getValue());
+
+    std::vector<std::string> files;
+    sylar::FSUtil::ListAllFile(files, path, ".so");
+
+    std::sort(files.begin(), files.end());
+    for (auto& i : files)
+    {
+        initModule(i);
+    }
+}
+
+void ModuleManager::add(Module::ptr m)
+{
+    del(m->getId());
+    RWMutexType::WriteLock lock(m_mutex);
+    m_modules[m->getId()] = m;
+}
+
+void ModuleManager::del(const std::string& name)
+{
+    Module::ptr module;
+    RWMutexType::WriteLock lock(m_mutex);
+    auto it = m_modules.find(name);
+    if (it == m_modules.end())
+    {
+        return;
+    }
+
+    module = it->second;
+    m_modules.erase(it);
+    
+    //TODO
+
+
+    lock.unlock();
+    module->onUnload();
+}
+
+void ModuleManager::delAll()
+{
+    RWMutexType::ReadLock lock(m_mutex);
+    auto tmp = m_modules;
+    lock.unlock();
+
+    for (auto& i : tmp)
+    {
+        del(i.first);
+    }
+}
+
+Module::ptr ModuleManager::get(const std::string& name)
+{
+    RWMutexType::ReadLock lock(m_mutex);
+    auto it = m_modules.find(name);
+    return it == m_modules.end() ? nullptr : it->second;
+}
+
+void ModuleManager::onConnect(Stream::ptr stream)
+{
+    std::vector<Module::ptr> ms;
+    listAll(ms);
+
+    for (auto& m : ms)
+    {
+        m->onConnect(stream);
+    }
+}
+
+void ModuleManager::onDisconnect(Stream::ptr stream)
+{
+    std::vector<Module::ptr> ms;
+    listAll(ms);
+
+    for (auto& m : ms)
+    {
+        m->onDisconnect(stream);
+    }
+}
+
+void ModuleManager::listAll(std::vector<Module::ptr>& ms)
+{
+    RWMutexType::ReadLock lock(m_mutex);
+    for (auto& i : m_modules)
+    {
+        ms.push_back(i.second);
+    }
+}
+
+void ModuleManager::initModule(const std::string& path)
+{
+    Module::ptr module = Library::GetModule(path);
+    if (module)
+    {
+        add(module);
+    }
 }
 
 } // namespace sylar

@@ -47,6 +47,36 @@ protected:
     std::string m_id;
 };
 
+class ModuleManager
+{
+public:
+    using RWMutexType = RWMutex;
+
+    ModuleManager();
+    
+    void init();
+
+    void add(Module::ptr m);
+    void del(const std::string& name);
+    void delAll();
+
+    Module::ptr get(const std::string& name);
+
+    void onConnect(Stream::ptr stream);
+    void onDisconnect(Stream::ptr stream);
+
+    void listAll(std::vector<Module::ptr>& ms);
+
+private:
+    void initModule(const std::string& path);
+
+private:
+    RWMutexType m_mutex;
+    std::map<std::string, Module::ptr> m_modules;
+};
+
+using ModuleMgr = sylar::Singleton<ModuleManager>;
+
 } // namespace sylar
 
 #endif
