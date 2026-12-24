@@ -29,6 +29,7 @@ set(LIB_SRC
     sylar/iomanager.cc
     sylar/library.cc
     sylar/log.cc
+    sylar/module.cc
     sylar/mutex.cc
     sylar/scheduler.cc
     sylar/socket.cc
