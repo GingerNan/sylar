@@ -15,8 +15,8 @@ public:
     using weak_ptr = std::weak_ptr<Socket>;
 
     enum Type {
-        TCP = SOCK_STREAM,
-        UDP = SOCK_DGRAM
+        TCP = SOCK_STREAM,      // TCP类型
+        UDP = SOCK_DGRAM        // UDP类型
     };
 
     enum Family {
@@ -38,7 +38,7 @@ public:
     static Socket::ptr CreateUnixUDPSocket();
 
     Socket(int family, int type, int protocol = 0);
-    ~Socket();
+    virtual ~Socket();
 
     int64_t getSendTimeout();
     void setSendTimeout(int64_t v);
@@ -60,21 +60,22 @@ public:
         return setOption(level, option, &value, sizeof(T));
     }
 
-    Socket::ptr accept();
-    bool bind(const Address::ptr addr);
-    bool connect(const Address::ptr addr, uint64_t timeout_ms = -1);
-    bool listen(int backlog = SOMAXCONN);
-    bool close();
+    virtual Socket::ptr accept();
+    virtual bool bind(const Address::ptr addr);
+    virtual bool connect(const Address::ptr addr, uint64_t timeout_ms = -1);
+    virtual bool reconnect(uint64_t timeout_ms = -1);
+    virtual bool listen(int backlog = SOMAXCONN);
+    virtual bool close();
 
-    int send(const void* buffer, size_t length, int flags = 0);
-    int send(const iovec* buffers, size_t length, int flags = 0);
-    int sendTo(const void* buffer, size_t length, const Address::ptr to, int flags = 0);
-    int sendTo(const iovec* buffers, size_t length, const Address::ptr to, int flags = 0);
+    virtual int send(const void* buffer, size_t length, int flags = 0);
+    virtual int send(const iovec* buffers, size_t length, int flags = 0);
+    virtual int sendTo(const void* buffer, size_t length, const Address::ptr to, int flags = 0);
+    virtual int sendTo(const iovec* buffers, size_t length, const Address::ptr to, int flags = 0);
 
-    int recv(void* buffer, size_t length, int flags = 0);
-    int recv(iovec* buffers, size_t length, int flags = 0);
-    int recv(void* buffer, size_t length, Address::ptr from, int flags = 0);
-    int recv(iovec* buffers, size_t length, Address::ptr from, int flags = 0);
+    virtual int recv(void* buffer, size_t length, int flags = 0);
+    virtual int recv(iovec* buffers, size_t length, int flags = 0);
+    virtual int recvFrom(void* buffer, size_t length, Address::ptr from, int flags = 0);
+    virtual int recvFrom(iovec* buffers, size_t length, Address::ptr from, int flags = 0);
 
     Address::ptr getRemoteAddress();
     Address::ptr getLocalAddress();

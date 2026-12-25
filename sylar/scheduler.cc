@@ -56,6 +56,20 @@ Fiber* Scheduler::GetMainFiber()
     return t_fiber;
 }
 
+void Scheduler::switchTo(int thread)
+{
+    SYLAR_ASSERT(Scheduler::GetThis() != nullptr_t);
+    if (Scheduler::GetThis() == this)
+    {
+        if (thread == -1 || thread == sylar::GetThreadId())
+        {
+            return;
+        }
+    }
+    scheduler(Fiber::GetThis(), thread);
+    Fiber::YeildToHold();
+}
+
 std::ostream& Scheduler::dump(std::ostream& os)
 {
     os << "[Scheduler name=]" << m_name
@@ -329,5 +343,23 @@ void Scheduler::setThis()
 {
     t_scheduler = this;
 }
+
+SchedulerSwitcher::SchedulerSwitcher(Scheduler* target)
+: m_caller(Scheduler::GetThis())
+{
+    if (target)
+    {
+        target->switchTo();
+    }
+}
+
+SchedulerSwitcher::~SchedulerSwitcher()
+{
+    if (m_caller)
+    {
+        m_caller->switchTo();
+    }
+}
+
 
 } // namespace sylar

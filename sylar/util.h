@@ -58,6 +58,22 @@ V GetParamValue(const Map& m, const K& k, const V& def = V())
     return def;
 }
 
+class Atomic
+{
+public:
+    template <class T, class S = T>
+    static T addFetch(volatile T& t, S v = 1)
+    {
+        return __sync_add_and_fetch(&t, (T)v);
+    }
+
+    template <class T, class S>
+    static bool compareAndSwapBool(volatile T& t, S old_val, S new_val)
+    {
+        return __sync_bool_compare_and_swap(&t, (T)old_val, (T)new_val);
+    }
+};
+
 } // namespace sylar
 
 

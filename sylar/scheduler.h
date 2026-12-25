@@ -1,3 +1,6 @@
+/**
+ * @brief 协程调度器
+ */
 #ifndef __SYLAR_SCHEDULER_H__
 #define __SYLAR_SCHEDULER_H__
 
@@ -64,6 +67,7 @@ public:
         }
     }
 
+    void switchTo(int thread = -1);
     std::ostream& dump(std::ostream& os);
 protected:
     virtual void tickle();
@@ -127,19 +131,28 @@ private:
 
 private:
     MutexType m_mutex;
-    std::vector<Thread::ptr> m_threads;
-    std::list<FiberAndThread> m_fibers;
-    Fiber::ptr m_rootFiber;
-    std::string m_name;
+    std::vector<Thread::ptr> m_threads;             // 线程池
+    std::list<FiberAndThread> m_fibers;             // 待执行的协程队列
+    Fiber::ptr m_rootFiber;                         // use_caller为true时有效吗，调度协程
+    std::string m_name;                             // 协程调度器名称
 
 protected:
-    std::vector<int> m_threadIds;
-    size_t m_threadCount = 0;
-    std::atomic<size_t> m_activeThreadCount{0};
-    std::atomic<size_t> m_idleThreadCount{0};
-    bool m_stopping = true;
-    bool m_autoStop = false;
-    int m_rootThread = 0;
+    std::vector<int> m_threadIds;                   // 协程下的线程id数组
+    size_t m_threadCount = 0;                       // 线程数量
+    std::atomic<size_t> m_activeThreadCount{0};     // 工作线程数量
+    std::atomic<size_t> m_idleThreadCount{0};       // 空闲线程数量
+    bool m_stopping = true;                         // 是否正在停止
+    bool m_autoStop = false;                        // 是否自动停止
+    int m_rootThread = 0;                           // 主线程id
+};
+
+class SchedulerSwitcher : public Noncopyable
+{
+public:
+    SchedulerSwitcher(Scheduler* target = nullptr);
+    ~SchedulerSwitcher();
+private:
+    Scheduler* m_caller;
 };
 
 } // namespace sylar

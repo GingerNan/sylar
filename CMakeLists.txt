@@ -33,7 +33,7 @@ set(LIB_SRC
     sylar/mutex.cc
     sylar/scheduler.cc
     sylar/socket.cc
-    sylar/socket_stream.cc
+    sylar/streams/socket_stream.cc
     sylar/stream.cc
     sylar/tcp_server.cc
     sylar/thread.cc
