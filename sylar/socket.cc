@@ -239,7 +239,7 @@ bool Socket::reconnect(uint64_t timeout_ms)
     if (!m_remoteAddress)
     {
         SYLAR_LOG_ERROR(g_logger) << "reconnect m_remoteAddress is null";
-        return false;s
+        return false;
     }
     m_localAddress.reset();
     return connect(m_remoteAddress, timeout_ms);
@@ -346,7 +346,7 @@ int Socket::recv(iovec* buffers, size_t length, int flags)
     return -1;
 }
 
-int Socket::recv(void* buffer, size_t length, Address::ptr from, int flags)
+int Socket::recvFrom(void* buffer, size_t length, Address::ptr from, int flags)
 {
     if (isConnected())
     {
@@ -356,7 +356,7 @@ int Socket::recv(void* buffer, size_t length, Address::ptr from, int flags)
     return -1;
 }
 
-int Socket::recv(iovec* buffers, size_t length, Address::ptr from, int flags)
+int Socket::recvFrom(iovec* buffers, size_t length, Address::ptr from, int flags)
 {
     if (isConnected())
     {

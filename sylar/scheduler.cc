@@ -58,7 +58,7 @@ Fiber* Scheduler::GetMainFiber()
 
 void Scheduler::switchTo(int thread)
 {
-    SYLAR_ASSERT(Scheduler::GetThis() != nullptr_t);
+    SYLAR_ASSERT(Scheduler::GetThis() != nullptr);
     if (Scheduler::GetThis() == this)
     {
         if (thread == -1 || thread == sylar::GetThreadId())
