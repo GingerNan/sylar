@@ -7,10 +7,10 @@ servers:
     io_worker: io
     process_worker: io
     type: http
-  - address: ["0.0.0.0:8062", "0.0.0.0:8061"]
-    timeout: 1000
-    name: sylar-rock/1.0
-    accept_worker: accept
-    io_worker: io
-    process_worker: io
-    type: rock
+  # - address: ["0.0.0.0:8062", "0.0.0.0:8061"]
+  #   timeout: 1000
+  #   name: sylar-rock/1.0
+  #   accept_worker: accept
+  #   io_worker: io
+  #   process_worker: io
+  #   type: rock
